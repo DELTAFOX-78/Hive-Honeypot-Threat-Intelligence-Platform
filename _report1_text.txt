@@ -1,0 +1,2580 @@
+===== PAGE 1 =====
+ThreatLens: Real-Time Cyber
+Threat Analysis and Intelligence
+Platform
+NPS EL Project Report
+Submitted by,
+Abhishek H G
+1RV24CS400
+B Hanumanth
+1RV23CS060
+B G Koushik
+1RV24CS403
+Under the guidance of
+Dr Veena Gadad
+Associate Professor
+Dept. of CSE
+RV College of Engineering®
+.
+In partial fulfillment of the requirements for the degree of
+Bachelor of Engineering in respective departments
+2025-26
+
+===== PAGE 2 =====
+RV College of Engineering®, Bengaluru
+(Autonomous institution affiliated to VTU, Belagavi)
+CERTIFICATE
+Certified that the NPS EL project work titled ThreatLens: Real-Time Cyber Threat
+Analysis and Intelligence Platform is carried out by
+Hanumanth B (1RV23CS060) Abhishek H G (1RV24CS400),and Koushik
+B G (1RV24CS403) who are bonafide students
+of RV College of Engineering, Bengaluru, in partial fulfillment of the requirements for
+the degree of Bachelor of Engineering in respective departments during the year 2025-
+26. It is certified that all corrections/suggestions indicated for the Internal Assessment
+have been incorporated in the NPS EL project report deposited in the departmental
+library.
+The NPS EL project
+report has been approved as it satisfies the academic
+requirements in respect of NPS EL project work prescribed by the institution for the said
+degree.
+Dr Veena Gadad
+Dr. Shanta Rangaswamy
+Guide
+Head of the Department
+Dr. M.V. Renukadevi
+Dr. K. N. Subramanya
+Dean Academics
+Principal
+External Viva
+Name of Examiners
+Signature with Date
+1.
+2.
+
+===== PAGE 3 =====
+DECLARATION
+We, Abhishek H G, B Hanumanth and B G Koushik students of sixth semester
+B.E.,
+RV College of Engineering, Bengaluru, hereby declare that the interdisciplinary
+project titled ‘ThreatLens: Real-Time Cyber Threat Analysis and Intelligence
+Platform’ has been carried out by us and submitted in partial fulfilment for the award of
+degree of Bachelor of Engineering in respective departments during the year 2025-26.
+Further we declare that the content of the dissertation has not been submitted previously
+by anybody for the award of any degree or diploma to any other university.
+We also declare that any Intellectual Property Rights generated out of this project carried
+out at RVCE will be the property of RV College of Engineering, Bengaluru and We will
+be one of the authors of the same.
+Place: Bengaluru
+Date:
+Name
+Signature
+1.
+Abhishek H G(1RV24CS400)
+2.
+B Hanumanth(1RV23CS060)
+3.
+B G Koushik(1RV24CS403)
+
+===== PAGE 4 =====
+ACKNOWLEDGEMENTS
+We are indebted to our guide, Dr Veena Gadad, Associate Professor, Department of
+CSE, RVCE for the wholehearted support, suggestions and invaluable advice throughout
+our project work and also helped in the preparation of this thesis.
+Our sincere thanks to Dr Shanta Rangaswamy , Professor and Head ,Department
+of Computer Science and Engineeing, RVCE for the support and encouragement.
+We are deeply grateful to Dr. M.V. Renukadevi, Professor and Dean Academics,
+RVCE, for the continuous support in the successful execution of this Interdisciplinary
+project.
+We express sincere gratitude to our beloved Professor and Vice Principal, Dr. K S
+Geetha, RVCE and Principal, Dr. K. N. Subramanya, RVCE for the appreciation
+towards this project work.
+Lastly, we take this opportunity to thank our family members and friends who pro-
+vided all the backup support throughout the project work.
+
+===== PAGE 5 =====
+ABSTRACT
+The rapid growth of internet-based services, digital transactions, and online commu-
+nication platforms has significantly increased the risk of cyber threats such as phishing
+attacks, malicious websites, fraudulent QR codes, and malware distribution campaigns.
+Traditional approaches for identifying and investigating such threats often rely on manual
+verification and expert analysis, which can be time-consuming, inefficient, and difficult
+to scale. The work presented in this report addresses these challenges through the devel-
+opment of ThreatLens: Real-Time Cyber Threat Analysis and Visualization Platform.
+The aim of this work is to design and implement a platform capable of identifying sus-
+picious online resources through automated cybersecurity analysis. The proposed system
+utilizes URL inspection, QR-code analysis, browser history scanning, threat intelligence
+evaluation, and risk assessment techniques to detect potentially malicious resources and
+classify them according to their threat severity. The platform incorporates a centralized
+Threat Intelligence Center for storing cybersecurity records and historical analysis data,
+while interactive visualization modules provide users with meaningful insights regarding
+cyber threats and attack trends.
+The design and implementation of the platform were validated through experimental
+testing and performance evaluation. Various cybersecurity scenarios were considered to
+assess threat detection reliability, intelligence management effectiveness, risk classifica-
+tion consistency, and operational efficiency. The developed system successfully analyzed
+URLs, QR-code destinations, browser history records, and community-submitted threat
+reports while generating meaningful threat scores and cybersecurity assessments. The
+developed platform demonstrates the effectiveness of combining cybersecurity analytics,
+threat intelligence management, and interactive visualization techniques for modern cy-
+ber defense applications. The results indicate that the proposed solution can significantly
+reduce the effort required for manual threat investigation while improving cyber threat
+visibility and security awareness. The integration of automated threat detection, intel-
+ligence management, risk assessment, and visualization provides a practical, scalable,
+and cost-effective approach for enhancing cybersecurity monitoring, threat analysis, and
+digital risk management in contemporary computing environments.
+i
+
+===== PAGE 6 =====
+CONTENTS
+Abstract
+i
+List of Figures
+vi
+List of Tables
+vii
+1
+Introduction
+1
+1.1
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+1.2
+Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+1.3
+Literature Review . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+1.4
+Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+1.5
+Problem Statement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+1.6
+Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+1.7
+Brief Methodology of the Work
+. . . . . . . . . . . . . . . . . . . . . . .
+13
+1.8
+Assumptions made / Constraints of the Project . . . . . . . . . . . . . .
+14
+1.9
+Organization of the Report . . . . . . . . . . . . . . . . . . . . . . . . . .
+15
+2
+System Theory and Design Fundamentals
+17
+2.1
+Cyber Threat Detection Fundamentals . . . . . . . . . . . . . . . . . . .
+18
+2.1.1
+Working Principle . . . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+2.2
+Cyber Threat Classification Fundamentals . . . . . . . . . . . . . . . . .
+19
+2.2.1
+Classification Principle . . . . . . . . . . . . . . . . . . . . . . . .
+19
+2.3
+Threat Intelligence and Data Collection . . . . . . . . . . . . . . . . . . .
+20
+2.3.1
+Threat Intelligence Sources . . . . . . . . . . . . . . . . . . . . . .
+21
+2.4
+AI-Based Threat Detection . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+2.4.1
+Working Principle . . . . . . . . . . . . . . . . . . . . . . . . . . .
+21
+2.5
+URL and QR-Code Analysis Techniques
+. . . . . . . . . . . . . . . . . .
+22
+2.6
+Threat Intelligence Center . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+2.6.1
+Key Features
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+23
+2.6.2
+Threat Indicators Stored . . . . . . . . . . . . . . . . . . . . . . .
+24
+2.7
+Web Application and Database Platform . . . . . . . . . . . . . . . . . .
+24
+ii
+
+===== PAGE 7 =====
+2.7.1
+Database Management . . . . . . . . . . . . . . . . . . . . . . . .
+24
+2.7.2
+Advantages of Centralized Storage
+. . . . . . . . . . . . . . . . .
+25
+2.8
+Development Technologies . . . . . . . . . . . . . . . . . . . . . . . . . .
+25
+2.8.1
+Software Development
+. . . . . . . . . . . . . . . . . . . . . . . .
+25
+2.8.2
+Development Environment . . . . . . . . . . . . . . . . . . . . . .
+25
+2.8.3
+Frontend Technologies
+. . . . . . . . . . . . . . . . . . . . . . . .
+26
+2.8.4
+Backend Technologies . . . . . . . . . . . . . . . . . . . . . . . . .
+26
+2.9
+System Integration Concept . . . . . . . . . . . . . . . . . . . . . . . . .
+26
+2.10 Use of Acronyms and Glossaries . . . . . . . . . . . . . . . . . . . . . . .
+28
+2.11 Chapter Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+28
+3
+System Design and Implementation Methodology
+30
+3.1
+Specifications for the Design . . . . . . . . . . . . . . . . . . . . . . . . .
+31
+3.1.1
+Functional Requirements . . . . . . . . . . . . . . . . . . . . . . .
+31
+3.1.2
+Operational Specifications . . . . . . . . . . . . . . . . . . . . . .
+31
+3.2
+Pre-analysis and System Modeling . . . . . . . . . . . . . . . . . . . . . .
+32
+3.2.1
+Threat Data Acquisition Model . . . . . . . . . . . . . . . . . . .
+32
+3.2.2
+Threat Analysis Model . . . . . . . . . . . . . . . . . . . . . . . .
+32
+3.2.3
+Threat Intelligence Model
+. . . . . . . . . . . . . . . . . . . . . .
+33
+3.3
+System Architecture
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+33
+3.4
+Design Methodology
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+34
+3.4.1
+Step 1: Data Acquisition . . . . . . . . . . . . . . . . . . . . . . .
+35
+3.4.2
+Step 2: Threat Analysis
+. . . . . . . . . . . . . . . . . . . . . . .
+35
+3.4.3
+Step 3: Intelligence Evaluation . . . . . . . . . . . . . . . . . . . .
+35
+3.4.4
+Step 4: Threat Classification . . . . . . . . . . . . . . . . . . . . .
+35
+3.4.5
+Step 5: Report Generation . . . . . . . . . . . . . . . . . . . . . .
+36
+3.5
+Design Equations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+3.5.1
+Threat Detection Accuracy
+. . . . . . . . . . . . . . . . . . . . .
+37
+3.5.2
+Threat Score Calculation . . . . . . . . . . . . . . . . . . . . . . .
+37
+3.6
+Experimental Techniques . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+3.6.1
+Data Validation . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+3.6.2
+Threat Indicator Analysis
+. . . . . . . . . . . . . . . . . . . . . .
+37
+3.6.3
+System Optimization . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+iii
+
+===== PAGE 8 =====
+3.7
+System Integration Strategy . . . . . . . . . . . . . . . . . . . . . . . . .
+37
+3.8
+Implementation Considerations
+. . . . . . . . . . . . . . . . . . . . . . .
+38
+3.9
+Chapter Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+38
+3.10 Dataset Preparation and Threat Intelligence Development
+. . . . . . . .
+38
+3.10.1 Threat Intelligence Analysis . . . . . . . . . . . . . . . . . . . . .
+40
+3.10.2 Software Development Environment . . . . . . . . . . . . . . . . .
+41
+3.11 Software Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . .
+42
+3.11.1 Initialization Phase . . . . . . . . . . . . . . . . . . . . . . . . . .
+42
+3.11.2 Threat Analysis Workflow . . . . . . . . . . . . . . . . . . . . . .
+42
+3.11.3 Data Processing Logic
+. . . . . . . . . . . . . . . . . . . . . . . .
+43
+3.11.4 Threat Detection Logic . . . . . . . . . . . . . . . . . . . . . . . .
+44
+3.11.5 Performance Evaluation Logic . . . . . . . . . . . . . . . . . . . .
+44
+3.12 System Integration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+45
+3.13 Top-Level Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+46
+3.14 Implementation Challenges . . . . . . . . . . . . . . . . . . . . . . . . . .
+47
+3.15 Testing and Validation . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+48
+3.16 Chapter Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+49
+4
+Results and Discussions
+50
+4.1
+Experimental Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+51
+4.2
+Simulation Results
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+52
+4.3
+Performance Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . .
+53
+4.4
+Analysis of Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+54
+4.5
+Interpretation of Results . . . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+4.6
+Discussion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+4.7
+Chapter Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+55
+5
+Conclusion and Future Scope
+57
+5.1
+Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+58
+5.2
+Future Scope
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+59
+5.3
+Learning Outcomes of the Project . . . . . . . . . . . . . . . . . . . . . .
+60
+6
+References
+62
+iv
+
+===== PAGE 9 =====
+References
+63
+v
+
+===== PAGE 10 =====
+LIST OF FIGURES
+2.1
+Cyber threat detection workflow in the ThreatScan platform . . . . . . .
+18
+2.2
+Threat intelligence collection and analysis process . . . . . . . . . . . . .
+20
+2.3
+URL and QR-code analysis workflow . . . . . . . . . . . . . . . . . . . .
+22
+2.4
+System block diagram of the ThreatScan cyber threat detection and intel-
+ligence platform . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+27
+3.1
+Overall architecture of the ThreatScan cyber threat detection platform
+.
+33
+3.2
+Flowchart representing threat analysis and intelligence workflow . . . . .
+34
+3.3
+Cyber threat data acquisition process . . . . . . . . . . . . . . . . . . . .
+35
+3.4
+Threat detection and cybersecurity decision-making process
+. . . . . . .
+36
+3.5
+Threat analysis results generated by the ThreatScan platform
+. . . . . .
+40
+3.6
+Threat intelligence distribution and cybersecurity data analysis
+. . . . .
+41
+3.7
+Threat analysis and intelligence generation workflow . . . . . . . . . . . .
+43
+3.8
+Threat classification and cybersecurity evaluation results . . . . . . . . .
+45
+4.1
+Threat analysis results generated by the ThreatScan platform
+. . . . . .
+51
+4.2
+Dashboard displaying threat intelligence information and analysis results
+52
+4.3
+Threat severity classification and risk assessment results
+. . . . . . . . .
+53
+vi
+
+===== PAGE 11 =====
+LIST OF TABLES
+1.1
+Summary of Important Literature Related to Cyber Threat Detection and
+Threat Intelligence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+8
+4.1
+Performance metrics of the ThreatScan platform . . . . . . . . . . . . . .
+54
+vii
+
+===== PAGE 12 =====
+Chapter 1
+Introduction
+Experiential Learning Report
+2025-26
+
+===== PAGE 13 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+CHAPTER 1
+INTRODUCTION
+The increasing global adoption of renewable energy has significantly enhanced the im-
+portance of maintaining the efficiency, reliability, and safety of solar farms and electrical
+substations. As solar energy installations continue to expand in size and complexity, tra-
+ditional inspection methods are becoming increasingly inadequate. Manual inspections
+are time-consuming, labor-intensive, and often unable to provide the real-time diagnos-
+tics required for modern energy infrastructure. This chapter introduces the concept and
+significance of the proposed Visual Inspection of Solar Farm system, outlines the moti-
+vation behind the project, and presents the problem statement, objectives, methodology,
+assumptions, and organization of the report.
+1.1
+Introduction
+1.2
+Introduction
+Cybersecurity has emerged as one of the most significant technological challenges of
+the twenty-first century. The rapid expansion of internet connectivity, cloud computing,
+digital payment systems, e-commerce platforms, online banking, social networking appli-
+cations, and mobile technologies has transformed the way individuals and organizations
+interact with digital services.
+While these advancements have improved accessibility,
+efficiency, and communication, they have simultaneously created new opportunities for
+cybercriminals to exploit vulnerabilities and launch sophisticated attacks against users
+and organizations.
+In recent years, cyber attacks have increased dramatically in both frequency and
+complexity. Attackers employ a wide range of techniques including phishing campaigns,
+malicious URLs, malware distribution, credential theft, social engineering attacks, ran-
+somware deployment, and fraudulent QR-code schemes. Such attacks target individuals,
+enterprises, government institutions, and critical infrastructure, often resulting in finan-
+cial losses, data breaches, operational disruption, and reputational damage. As cyber
+threats continue to evolve, traditional security mechanisms are increasingly challenged in
+identifying and mitigating newly emerging attack patterns [1, 2].
+Among various cyber attack vectors, malicious websites and phishing domains remain
+one of the most prevalent threats. Cybercriminals frequently create deceptive websites
+RV College of Engineering®
+2025-26
+2
+
+===== PAGE 14 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+that closely resemble legitimate banking portals, social media platforms, e-commerce
+services, and government websites. These malicious domains are designed to trick users
+into revealing sensitive information such as usernames, passwords, credit card details, and
+personal identification data. Due to their realistic appearance and constantly changing
+infrastructure, phishing websites are often difficult for ordinary users to identify [3, 4].
+The widespread adoption of Quick Response (QR) codes has introduced another sig-
+nificant cybersecurity concern. QR codes are extensively used for digital payments, event
+registrations, product information, authentication systems, and contactless transactions.
+Although QR technology offers convenience and accessibility, attackers increasingly ex-
+ploit QR codes by embedding malicious URLs that redirect victims to phishing websites,
+malware-hosting servers, or fraudulent payment gateways. Users scanning such malicious
+QR codes may unknowingly compromise their personal information and digital assets [5].
+Traditional cybersecurity solutions generally rely on signature-based detection sys-
+tems, static blacklists, firewall rules, and manually maintained threat databases. While
+these approaches remain effective against known threats, they often struggle to identify
+newly registered malicious domains, evolving phishing campaigns, and zero-day attacks.
+Furthermore, the enormous volume of online content generated every day makes manual
+inspection impractical and inefficient. Consequently, there is a growing need for intel-
+ligent cybersecurity systems capable of performing automated threat detection and risk
+assessment using artificial intelligence and threat intelligence techniques [6, 7].
+Recent developments in machine learning, artificial intelligence, big data analytics,
+and cyber threat intelligence have enabled the development of advanced cybersecurity
+platforms capable of identifying suspicious behavior patterns and detecting malicious
+activities with improved accuracy. Modern threat intelligence systems aggregate infor-
+mation from multiple sources including threat feeds, security databases, community re-
+ports, and historical attack records to provide actionable insights regarding emerging
+cyber threats. These technologies enable organizations to transition from reactive secu-
+rity models toward proactive threat detection and prevention strategies [8, 9].
+The proposed project, titled ThreatScan: AI-Powered Cyber Threat Detection
+and Intelligence Platform, aims to address these challenges through the development
+of a comprehensive cybersecurity analysis framework.
+The platform combines threat
+intelligence, automated URL analysis, QR-code scanning, risk assessment algorithms,
+RV College of Engineering®
+2025-26
+3
+
+===== PAGE 15 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+visualization tools, and centralized data management to provide a unified environment
+for cyber threat investigation and monitoring.
+ThreatScan integrates multiple functional modules designed to support different as-
+pects of cybersecurity analysis. The URL Sandbox Analyzer evaluates suspicious domains
+and websites by examining domain characteristics, redirect chains, network behavior, SSL
+configurations, and threat indicators. The QR Scam Detector extracts embedded URLs
+from uploaded QR codes and performs real-time security analysis to determine potential
+risks associated with scanned content. These capabilities allow users to assess suspicious
+links and QR codes before interacting with potentially harmful resources.
+In addition to URL and QR-code analysis, the platform incorporates a Threat Intel-
+ligence Center that serves as a centralized repository for storing threat indicators, scan
+results, malicious domain information, and cybersecurity intelligence data. The collected
+information is analyzed and presented through interactive dashboards, enabling users
+to understand threat distributions, attack trends, and risk levels. By maintaining his-
+torical records of cyber threats, the system supports long-term monitoring and security
+decision-making.
+A distinguishing feature of the proposed platform is its advanced visualization capa-
+bility. The Threat Universe module represents relationships among domains, indicators of
+compromise, and threat entities through interactive network graphs. Similarly, the Global
+Threat Map provides geographical visualization of attack origins and targeted locations,
+enabling users to understand the global distribution of cyber threats. These visual rep-
+resentations simplify complex threat information and improve situational awareness for
+security analysts and users.
+The platform further extends its functionality through Browser History Analysis and
+Bulk URL Scanning modules.
+The Browser History Scanner enables users to upload
+browser history files for automated evaluation of previously visited websites. The system
+identifies potentially risky domains and generates detailed security assessments. The Bulk
+URL Scanner supports large-scale analysis of multiple URLs simultaneously, making it
+suitable for organizational security audits and threat intelligence operations.
+To encourage collaborative cybersecurity intelligence, ThreatScan includes a Commu-
+nity Reporting module that allows users to submit, share, and review suspicious domains,
+malicious indicators, and cybersecurity incidents. Community-generated intelligence sup-
+RV College of Engineering®
+2025-26
+4
+
+===== PAGE 16 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+plements automated analysis mechanisms and contributes to a continuously evolving
+threat database. Such collaborative approaches have become increasingly important in
+modern cybersecurity ecosystems where threat information must be shared rapidly to
+minimize the impact of emerging attacks.
+The platform also maintains comprehensive Scan History and Administrative Ana-
+lytics modules. These components provide insights into user activity, threat detection
+statistics, system performance, database operations, and platform utilization metrics. By
+combining threat analysis with centralized data management and visualization capabil-
+ities, ThreatScan offers a complete cybersecurity monitoring environment suitable for
+both educational and practical applications.
+The proposed system utilizes modern web technologies, artificial intelligence tech-
+niques, threat intelligence methodologies, and database management systems to create
+an integrated cyber defense platform. The combination of automated threat detection,
+real-time risk assessment, interactive visualizations, and collaborative intelligence gath-
+ering significantly improves cyber awareness and enhances the ability of users to identify
+and mitigate online threats.
+As cyber attacks continue to grow in sophistication and scale, intelligent cybersecu-
+rity platforms such as ThreatScan will play an increasingly important role in protecting
+digital assets and supporting proactive security practices. The proposed project demon-
+strates how artificial intelligence, cybersecurity analytics, and threat intelligence can be
+integrated into a unified framework to improve cyber defense capabilities and strengthen
+digital security infrastructures.
+1.3
+Literature Review
+The increasing sophistication of cyber attacks and the growing dependence on internet-
+based services have attracted significant research attention toward cybersecurity, threat
+intelligence, phishing detection, malicious URL classification, and cyber threat visualiza-
+tion. Researchers have proposed various approaches ranging from traditional blacklist-
+based systems to advanced machine learning and artificial intelligence frameworks for
+identifying and mitigating cyber threats [1, 2].
+One of the earliest and most widely studied areas in cybersecurity is phishing detec-
+tion. Phishing attacks are designed to deceive users into disclosing sensitive information
+by impersonating legitimate organizations and services. Garera et al. [1] proposed a
+RV College of Engineering®
+2025-26
+5
+
+===== PAGE 17 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+framework for detecting phishing websites through the analysis of URL structures and
+domain characteristics. Their work demonstrated that lexical features extracted from
+URLs could be used effectively to distinguish phishing websites from legitimate domains.
+This research laid the foundation for many modern malicious URL detection systems.
+Ma et al. [2] further extended phishing detection research by introducing machine
+learning techniques for malicious website classification.
+Their study utilized features
+such as domain information, URL patterns, and network properties to build predictive
+models capable of identifying suspicious websites. The results demonstrated that machine
+learning approaches significantly outperform traditional blacklist mechanisms in detecting
+previously unseen threats.
+As cyber attacks became increasingly dynamic, researchers began investigating behavior-
+based detection techniques. Chou et al. [3] developed client-side defense mechanisms
+capable of identifying phishing attacks by analyzing webpage behavior and visual simi-
+larities. Their work highlighted the importance of combining multiple indicators rather
+than relying solely on static signatures. Similarly, Jain and Gupta [4] analyzed visual
+similarity-based phishing detection approaches and demonstrated how fraudulent web-
+sites often mimic the appearance of legitimate services to deceive users.
+The emergence of cyber threat intelligence has transformed modern cybersecurity
+operations. Threat intelligence systems aggregate information from multiple sources in-
+cluding threat feeds, security databases, malware repositories, and community reports.
+These platforms provide contextual information regarding malicious domains, attack cam-
+paigns, and threat actor activities. Modern security operations increasingly rely on threat
+intelligence to support proactive defense strategies and incident response activities [7, 20].
+Recent advancements in artificial intelligence and machine learning have significantly
+improved the effectiveness of cybersecurity systems. Deep learning models have been
+successfully applied to phishing detection, malicious URL classification, malware analysis,
+and anomaly detection tasks [16, 17]. These techniques enable systems to identify complex
+patterns and hidden relationships within large volumes of cybersecurity data. Unlike
+traditional rule-based systems, machine learning models can adapt to evolving attack
+strategies and improve detection performance over time.
+Threat intelligence visualization has also emerged as an important area of research.
+Security analysts often deal with large volumes of threat data, making it difficult to iden-
+RV College of Engineering®
+2025-26
+6
+
+===== PAGE 18 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+tify meaningful relationships among threat entities. Graph-based visualization techniques
+provide intuitive representations of domains, IP addresses, malware families, and attack
+infrastructures. Interactive visualization platforms help analysts understand threat re-
+lationships, identify attack clusters, and investigate cyber campaigns more efficiently
+[21, 23].
+Another significant area of research is malicious QR-code detection. The widespread
+use of QR codes in digital payments, authentication systems, and online transactions
+has created new attack opportunities for cybercriminals.
+Attackers increasingly em-
+bed malicious URLs within QR codes to redirect victims toward phishing websites or
+malware-hosting platforms. Security researchers have proposed various techniques for ex-
+tracting embedded URLs, analyzing destination domains, and assessing associated risks
+[30]. These studies emphasize the need for automated QR-code security analysis systems
+capable of protecting users from emerging threats.
+Community-driven cybersecurity intelligence has gained considerable attention in re-
+cent years. Platforms such as AbuseIPDB, VirusTotal, and community reporting systems
+enable users and security professionals to share information regarding suspicious activi-
+ties, malicious domains, and attack indicators [7, 22]. Collaborative intelligence sharing
+improves overall detection capabilities by combining automated analysis with human-
+generated observations and reports.
+Although substantial progress has been made in phishing detection, malicious URL
+classification, threat intelligence aggregation, and cyber threat visualization, most exist-
+ing solutions focus on individual aspects of cybersecurity. Some platforms provide URL
+reputation analysis, while others focus on malware detection, network monitoring, or
+threat intelligence management. Few systems integrate URL analysis, QR-code scanning,
+threat visualization, browser history assessment, community reporting, and centralized
+threat intelligence management within a single platform.
+The proposed ThreatScan platform addresses this limitation by combining multiple
+cybersecurity capabilities into a unified framework. The system integrates URL Sandbox
+Analysis, QR Scam Detection, Threat Intelligence Management, Browser History Scan-
+ning, Community Reporting, Threat Universe Visualization, Global Threat Mapping,
+and Administrative Analytics. By consolidating these features within a single environ-
+ment, ThreatScan provides a comprehensive solution for cyber threat detection, analysis,
+RV College of Engineering®
+2025-26
+7
+
+===== PAGE 19 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+visualization, and management.
+Table 1.1: Summary of Important Literature Related to Cyber Threat Detection and
+Threat Intelligence
+Paper
+Authors
+Year
+Contribution
+Remarks
+A Framework for De-
+tection and Measure-
+ment of Phishing At-
+tacks
+Garera et al.
+2007
+Introduced
+phishing
+URL
+detection
+tech-
+niques
+Foundation for phishing
+research
+Beyond
+Blacklists:
+Learning
+to
+Detect
+Malicious Web Sites
+Ma et al.
+2009
+Machine learning based
+malicious URL classifica-
+tion
+Improved
+detection
+of
+unknown threats
+Client-Side
+Defense
+Against
+Web-Based
+Identity Theft
+Chou et al.
+2004
+Client-side phishing pre-
+vention mechanism
+Enhanced browser secu-
+rity
+Phishing
+Detection:
+Analysis
+of
+Visual
+Similarity
+Based
+Ap-
+proaches
+Jain and Gupta
+2017
+Visual similarity analysis
+for phishing detection
+Improved
+identification
+of fake websites
+Phishing Detection: A
+Literature Survey
+Khonji et al.
+2013
+Comprehensive survey of
+phishing detection meth-
+ods
+Widely referenced review
+paper
+PhishStorm: Detecting
+Phishing with Stream-
+ing Analytics
+Marchal et al.
+2014
+Real-time
+phishing
+de-
+tection framework
+Suitable
+for
+large-scale
+environments
+Machine
+Learning
+Based URL Classifica-
+tion for Cybersecurity
+Applications
+Alshaer et al.
+2022
+Machine learning driven
+URL analysis
+High classification accu-
+racy
+MITRE
+ATT&CK
+Framework
+MITRE Corpo-
+ration
+2024
+Knowledge base of adver-
+sarial techniques
+Industry standard threat
+framework
+Cybersecurity
+Frame-
+work 2.0
+NIST
+2024
+Cybersecurity
+gover-
+nance and risk manage-
+ment
+Widely adopted security
+framework
+PhishNet:
+Predictive
+Blacklisting to Detect
+Phishing Attacks
+Prakash et al.
+2010
+Predictive phishing de-
+tection methodology
+Improved blacklist effec-
+tiveness
+PhishDef: URL Names
+Say It All
+Le et al.
+2011
+URL lexical analysis for
+phishing detection
+Fast and lightweight ap-
+proach
+Phishing
+Environ-
+ments, Techniques and
+Countermeasures
+Aleroud
+and
+Zhou
+2017
+Comprehensive
+analysis
+of phishing attacks
+Useful security reference
+VirusTotal Threat In-
+telligence Platform
+VirusTotal
+2024
+Threat intelligence and
+malware reputation anal-
+ysis
+Industry-standard
+secu-
+rity resource
+AbuseIPDB
+Threat
+Reporting Platform
+AbuseIPDB
+2024
+Community-driven mali-
+cious IP reporting
+Supports
+collaborative
+threat intelligence
+Cloudflare Radar Secu-
+rity Insights
+Cloudflare
+2024
+Global threat monitoring
+and analytics
+Provides
+internet-scale
+threat visibility
+From the literature survey, it is evident that modern cybersecurity research increas-
+ingly focuses on machine learning-based threat detection, phishing identification, threat
+intelligence aggregation, and collaborative security analysis. Although numerous solu-
+tions exist for individual security tasks, there remains a significant need for an integrated
+RV College of Engineering®
+2025-26
+8
+
+===== PAGE 20 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+platform capable of combining threat analysis, QR-code security assessment, cyber threat
+visualization, browser history inspection, and community intelligence gathering within a
+unified environment.
+The proposed ThreatScan platform addresses this research gap
+by providing a comprehensive cybersecurity ecosystem that supports intelligent threat
+detection, visualization, and decision-making.
+1.4
+Motivation
+The motivation for the proposed ThreatScan platform originates from the rapidly in-
+creasing number of cyber attacks targeting individuals, organizations, and critical digital
+infrastructures.
+With the widespread adoption of online services, digital banking, e-
+commerce platforms, cloud computing environments, and social networking applications,
+users are increasingly exposed to sophisticated cyber threats. Attackers continuously ex-
+ploit human trust, technical vulnerabilities, and inadequate security awareness to launch
+phishing campaigns, distribute malware, steal credentials, and compromise sensitive in-
+formation.
+One of the most concerning trends in recent years is the growing prevalence of phishing
+attacks and malicious websites. Cybercriminals frequently create fraudulent domains that
+closely imitate legitimate organizations, financial institutions, government services, and
+popular online platforms. These deceptive websites are specifically designed to trick users
+into revealing confidential information such as passwords, banking credentials, credit card
+details, and personal identification information. Due to the professional appearance of
+modern phishing websites, even experienced internet users often struggle to distinguish
+between legitimate and malicious online resources.
+The rapid growth of QR-code technology has introduced another emerging cyber-
+security challenge.
+QR codes have become an essential component of modern digital
+ecosystems and are widely used for contactless payments, event registrations, online
+transactions, authentication systems, product information access, and mobile applica-
+tions. Although QR codes provide convenience and ease of use, attackers increasingly
+exploit them as a delivery mechanism for malicious content. Fraudulent QR codes can
+redirect victims to phishing websites, malware distribution servers, or fake payment gate-
+ways without providing any visible indication of the underlying destination. This makes
+QR-code based attacks particularly dangerous for ordinary users who may scan unfamiliar
+codes without verifying their authenticity.
+RV College of Engineering®
+2025-26
+9
+
+===== PAGE 21 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Another significant motivation arises from the limitations of traditional cybersecurity
+solutions. Most conventional security systems rely heavily on signature-based detection
+mechanisms, manually maintained blacklists, and predefined security rules. While such
+approaches remain effective against known threats, they often struggle to identify newly
+emerging attacks, rapidly changing phishing campaigns, and previously unseen malicious
+domains. Modern cyber attacks evolve continuously, requiring adaptive and intelligent se-
+curity solutions capable of analyzing suspicious behavior patterns and identifying threats
+in real time.
+The growing complexity of cybersecurity operations has also created a need for cen-
+tralized threat intelligence platforms. Security analysts and organizations often rely on
+multiple independent tools to perform URL reputation analysis, malware investigation,
+domain intelligence gathering, threat visualization, and incident reporting. Managing
+information across numerous platforms can be inefficient and may result in fragmented
+security insights. Consequently, there is a strong demand for integrated systems capa-
+ble of consolidating threat analysis, intelligence gathering, visualization, and reporting
+within a unified environment.
+Recent advancements in artificial intelligence, machine learning, big data analytics,
+and cybersecurity intelligence have created opportunities for developing more sophisti-
+cated threat detection systems. Machine learning algorithms can analyze vast quantities
+of cybersecurity data and identify suspicious patterns that may be difficult to detect using
+traditional methods. Similarly, threat intelligence platforms can aggregate information
+from multiple sources and provide valuable context regarding emerging threats, attack
+campaigns, and malicious infrastructure. These technological advancements enable orga-
+nizations to move from reactive cybersecurity strategies toward proactive threat detection
+and prevention approaches.
+The development of ThreatScan is also motivated by the need to improve cybersecu-
+rity awareness among users. Many individuals remain unaware of common attack tech-
+niques such as phishing, malicious redirects, domain spoofing, QR-code scams, and social
+engineering attacks. By providing clear threat assessments, interactive visualizations,
+and easy-to-understand security analytics, the platform helps users better understand
+cybersecurity risks and make informed decisions when interacting with online resources.
+Another important motivation is the increasing demand for visual cybersecurity an-
+RV College of Engineering®
+2025-26
+10
+
+===== PAGE 22 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+alytics. Large volumes of threat data are often difficult to interpret using conventional
+text-based reports. Visualization techniques such as threat maps, network graphs, attack
+relationship diagrams, and interactive dashboards allow users and security analysts to
+understand threat patterns more effectively. Visual representations improve situational
+awareness and facilitate faster identification of suspicious activities and emerging attack
+trends.
+Furthermore, collaborative threat intelligence has become an essential aspect of mod-
+ern cybersecurity ecosystems. Community-driven reporting mechanisms enable users and
+security professionals to share information regarding suspicious domains, malicious URLs,
+attack indicators, and cybersecurity incidents. Such collaborative approaches enhance
+overall detection capabilities by combining automated analysis systems with human ex-
+pertise and real-world observations. ThreatScan incorporates community reporting fea-
+tures to support collective cyber defense and encourage information sharing among users.
+The proposed platform is therefore motivated by the need to develop a comprehen-
+sive cybersecurity ecosystem capable of combining threat intelligence, malicious URL
+detection, QR-code analysis, browser history inspection, threat visualization, community
+reporting, and administrative analytics within a single integrated framework. By leverag-
+ing modern technologies and cybersecurity methodologies, ThreatScan aims to provide a
+scalable, intelligent, and user-friendly solution for addressing contemporary cyber security
+challenges.
+Ultimately, the project seeks to contribute toward safer digital interactions by enabling
+users to identify potential threats before they result in security incidents. Through auto-
+mated threat analysis, centralized intelligence management, and interactive cybersecurity
+visualizations, ThreatScan promotes proactive cyber defense practices and supports the
+development of more secure online environments.
+1.5
+Problem Statement
+The rapid growth of internet-based services, digital transactions, social media plat-
+forms, and cloud applications has significantly increased the exposure of users and organi-
+zations to cyber threats. Malicious URLs, phishing websites, QR-code scams, credential
+theft attacks, and fraudulent online services continue to pose serious security risks. These
+threats often exploit human trust and lack of cybersecurity awareness, resulting in finan-
+cial losses, data breaches, and unauthorized access to sensitive information.
+RV College of Engineering®
+2025-26
+11
+
+===== PAGE 23 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Traditional cybersecurity solutions primarily rely on blacklists, signature-based de-
+tection mechanisms, and manual threat investigation processes. While these approaches
+can effectively identify known threats, they often struggle to detect newly emerging ma-
+licious domains, phishing campaigns, and dynamically generated attack infrastructures.
+As cyber threats continue to evolve, conventional detection methods become increasingly
+inadequate for providing comprehensive and real-time protection.
+The widespread adoption of QR-code technology has introduced additional security
+challenges. Users frequently scan QR codes without verifying their destination, making
+them vulnerable to phishing websites, malware downloads, and fraudulent payment gate-
+ways. Similarly, the large volume of URLs encountered daily through emails, messaging
+applications, websites, and social media platforms makes manual verification impractical
+and time-consuming.
+Therefore, there is a need for an intelligent and integrated cybersecurity platform
+capable of automatically analyzing URLs, detecting malicious QR-code destinations, vi-
+sualizing cyber threats, maintaining threat intelligence records, and providing real-time
+risk assessments. Such a system should improve cyber awareness, reduce dependency on
+manual analysis, and assist users in making informed security decisions while interacting
+with online resources.
+1.6
+Objectives
+The objectives of the proposed project are:
+1. To develop an intelligent cyber threat detection and intelligence platform
+for identifying malicious URLs and suspicious online resources.
+2. To implement a URL Sandbox Analyzer capable of evaluating domain reputa-
+tion, URL characteristics, redirect chains, and threat indicators.
+3. To develop a QR Scam Detection module for identifying malicious destinations
+embedded within QR codes.
+4. To establish a centralized Threat Intelligence Center for storing, managing, and
+analyzing cybersecurity information.
+5. To implement a Global Threat Map and Threat Universe Visualization for
+representing cyber threats through interactive visual analytics.
+RV College of Engineering®
+2025-26
+12
+
+===== PAGE 24 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+6. To develop a Browser History Scanner capable of analyzing previously visited
+websites and identifying potential security risks.
+7. To implement Bulk URL Scanning functionality for large-scale threat assessment
+and investigation.
+8. To provide a Community Threat Reporting mechanism that enables collabo-
+rative threat intelligence sharing among users.
+9. To maintain a centralized PostgreSQL database for storing scan results, threat
+reports, and historical security records.
+10. To generate threat scores, risk assessments, and analytical reports that assist users
+in making informed cybersecurity decisions.
+11. To improve cybersecurity awareness and encourage proactive threat detection prac-
+tices through automated analysis and visualization.
+12. To develop a scalable and user-friendly cybersecurity platform suitable for educa-
+tional, research, and practical security applications.
+These objectives collectively aim to create an intelligent, reliable, and comprehen-
+sive cybersecurity framework capable of detecting, analyzing, visualizing, and managing
+modern cyber threats in an efficient and user-friendly manner.
+1.7
+Brief Methodology of the Work
+The proposed ThreatScan platform follows a structured methodology consisting of
+multiple stages ranging from data acquisition and threat analysis to visualization and
+intelligence management. The objective is to provide an integrated cybersecurity envi-
+ronment capable of identifying, analyzing, and presenting cyber threats in a user-friendly
+manner.
+Initially, users submit URLs, QR-code images, browser history data, or threat reports
+through the web-based interface.
+The system extracts relevant information from the
+provided input and performs preliminary validation to ensure that the submitted data
+is suitable for analysis. For QR-code inputs, the embedded destination URL is decoded
+and extracted before further processing.
+RV College of Engineering®
+2025-26
+13
+
+===== PAGE 25 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+The extracted URLs are analyzed using the URL Sandbox Analyzer module. This
+module evaluates various threat indicators including suspicious keywords, domain struc-
+ture, URL length, redirect behavior, domain reputation, and other security-related char-
+acteristics. Based on these observations, the system generates a threat score and cate-
+gorizes the resource into different risk levels such as Low Risk, Medium Risk, or High
+Risk.
+The generated threat information is stored within a PostgreSQL database and in-
+tegrated with the Threat Intelligence Center. Historical scan records, threat indicators,
+community reports, and user-generated submissions are maintained in a centralized repos-
+itory to support future analysis and intelligence gathering activities. The Browser History
+Scanner and Bulk URL Scanner modules further extend the analysis process by evaluating
+multiple URLs simultaneously and identifying potentially suspicious resources.
+The analyzed data is subsequently visualized using interactive dashboards, threat
+maps, and network-based threat visualizations. The Global Threat Map presents geo-
+graphical representations of cyber threats, while the Threat Universe module illustrates
+relationships among threat entities and indicators. These visualizations assist users in
+understanding attack patterns, threat distributions, and emerging security trends.
+Finally, the platform generates risk assessments, analytical reports, and threat sum-
+maries that support cybersecurity awareness and decision-making. The overall workflow
+consists of data acquisition, threat analysis, intelligence management, database
+storage, visualization, and reporting, forming a complete end-to-end cyber threat
+detection and intelligence framework.
+1.8
+Assumptions made / Constraints of the Project
+The design and implementation of the proposed ThreatScan platform are based on
+several assumptions and practical constraints. The effectiveness of the threat detection
+process depends on the availability and accuracy of information obtained from URLs, do-
+mains, QR codes, browser history records, and user-generated threat reports. Incomplete
+or misleading information may affect the accuracy of threat analysis and risk assessment
+results.
+The proposed system assumes that sufficient domain and URL characteristics are
+available for identifying suspicious behavior patterns. Factors such as domain obfuscation,
+URL shortening services, dynamically generated links, and advanced evasion techniques
+RV College of Engineering®
+2025-26
+14
+
+===== PAGE 26 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+employed by attackers may reduce the effectiveness of automated threat detection mech-
+anisms. Consequently, certain sophisticated threats may require additional investigation
+beyond automated analysis.
+The platform relies on internet connectivity for performing threat analysis, retrieving
+threat intelligence information, and accessing external security resources when required.
+Network disruptions, service unavailability, or restrictions imposed by external systems
+may temporarily affect the functionality and performance of specific platform modules.
+The effectiveness of threat visualization modules such as the Global Threat Map and
+Threat Universe depends on the quality and completeness of the collected threat intelli-
+gence data. Inaccurate geographical information, incomplete threat indicators, or limited
+contextual data may influence the accuracy of generated visualizations and analytical in-
+sights.
+Database storage and system performance also represent practical constraints. As the
+volume of scan records, threat reports, and intelligence data increases, additional storage
+capacity and computational resources may be required to maintain efficient system op-
+eration. Scalability considerations become increasingly important when supporting large
+numbers of users and threat analysis requests.
+The current implementation serves as a prototype cyber threat detection and intel-
+ligence platform. Future enhancements may include advanced machine learning models,
+real-time threat intelligence integration, malware sandbox execution, automated geolo-
+cation analysis, cloud-based deployment, and large-scale enterprise security monitoring
+capabilities to further improve system performance and effectiveness.
+1.9
+Organization of the Report
+This report is organized into multiple chapters to provide a systematic understanding
+of the proposed ThreatScan platform and its implementation methodology.
+ Chapter 1 introduces the project background, motivation, problem statement,
+objectives, literature survey, methodology, assumptions, constraints, and overall
+scope of the work.
+ Chapter 2 presents the theoretical concepts and fundamental principles related to
+cybersecurity, cyber threats, phishing attacks, malicious URL detection, QR-code
+security, threat intelligence, web security, and cyber threat visualization techniques.
+RV College of Engineering®
+2025-26
+15
+
+===== PAGE 27 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Chapter 3 describes the system design methodology, architectural framework,
+database design, operational workflow, software components, and implementation
+strategy adopted for the proposed ThreatScan platform.
+ Chapter 4 discusses the development process, software implementation, module
+integration, database management, threat analysis mechanisms, testing procedures,
+and validation techniques used during the development of the platform.
+ Chapter 5 presents the experimental results, dashboard outputs, threat analysis
+results, visualization modules, performance evaluation, observations, and detailed
+analysis of the obtained outcomes.
+ Chapter 6 summarizes the conclusions of the project, highlights the key achieve-
+ments, discusses the practical significance of the developed platform, and presents
+possible future enhancements and research directions.
+ Chapter 7 provides the references, research publications, technical documenta-
+tion, and cybersecurity resources consulted during the design, implementation, and
+evaluation of the proposed ThreatScan platform.
+RV College of Engineering®
+2025-26
+16
+
+===== PAGE 28 =====
+Chapter 2
+System Theory and Design
+Fundamentals
+Experiential Learning Report
+2025-26
+
+===== PAGE 29 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+CHAPTER 2
+SYSTEM THEORY AND DESIGN
+FUNDAMENTALS
+The proposed ThreatScan platform integrates multiple domains including cybersecu-
+rity, threat intelligence, artificial intelligence, web technologies, database systems, data
+visualization, and cyber threat analytics. The effective functioning of such a platform
+depends on a clear understanding of the theoretical principles governing cyber attacks,
+threat detection, malicious URL analysis, QR-code security, intelligence gathering, and
+risk assessment mechanisms. This chapter elaborates on the fundamental concepts re-
+quired for the design and development of the system, including cyber threat detection,
+threat classification, intelligence collection, artificial intelligence-based analysis, and sys-
+tem integration.
+These concepts collectively form the backbone of the platform and
+enable efficient identification and analysis of cyber threats.
+2.1
+Cyber Threat Detection Fundamentals
+Cyber threat detection refers to the process of identifying malicious activities, suspi-
+cious domains, phishing websites, fraudulent QR codes, malware distribution infrastruc-
+ture, and other cybersecurity threats that may compromise the confidentiality, integrity,
+or availability of digital resources.
+Figure 2.1: Cyber threat detection workflow in the ThreatScan platform
+As shown in Fig. 2.1, the threat detection process begins with data acquisition, fol-
+RV College of Engineering®
+2025-26
+18
+
+===== PAGE 30 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+lowed by threat analysis, intelligence evaluation, risk assessment, visualization, and re-
+port generation. This workflow enables automated identification of cyber threats without
+requiring extensive manual investigation.
+The effectiveness of cyber threat detection depends on the availability of threat in-
+dicators, domain intelligence information, URL characteristics, user reports, and analyt-
+ical models capable of identifying suspicious patterns accurately. Modern cybersecurity
+systems combine multiple detection techniques to improve reliability and reduce false
+positives.
+Threat detection platforms help organizations and users identify risks before security
+incidents occur.
+Automated detection mechanisms improve efficiency, reduce manual
+effort, and provide continuous monitoring of potentially malicious online resources.
+2.1.1
+Working Principle
+The threat detection process begins when a user submits a URL, QR code, browser
+history file, or threat report through the platform interface. The submitted information
+is collected and processed by the analysis engine.
+Subsequently, the system evaluates threat indicators, performs risk assessment, and
+generates security insights. The identified threats are classified and stored within the
+intelligence repository for future reference and analysis.
+2.2
+Cyber Threat Classification Fundamentals
+Cyber threats exist in numerous forms and vary significantly in their objectives, tech-
+niques, and impact. Effective threat management requires systematic classification of
+detected threats based on their characteristics and associated risk levels.
+The proposed ThreatScan platform utilizes analytical techniques to classify suspicious
+resources automatically. By examining threat indicators and behavioral characteristics,
+the system can differentiate between safe resources and potentially malicious entities.
+2.2.1
+Classification Principle
+The classification process is based on extracting relevant threat indicators from URLs,
+domains, QR codes, and user submissions. These indicators are compared against known
+threat patterns and intelligence records to determine the overall risk level.
+The major threat categories considered in this project are:
+RV College of Engineering®
+2025-26
+19
+
+===== PAGE 31 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Phishing Websites
+ Malicious URLs
+ Fraudulent QR Codes
+ Credential Theft Portals
+ Suspicious Domains
+ Potential Malware Distribution Sources
+Accurate classification enables users and administrators to prioritize security actions
+and respond effectively to identified threats.
+Threat classification also assists in understanding attack trends, identifying recurring
+threat patterns, and improving cybersecurity awareness across the platform.
+2.3
+Threat Intelligence and Data Collection
+Threat intelligence is one of the most important components of modern cybersecurity
+systems. It involves the collection, analysis, and interpretation of information related to
+cyber threats, malicious actors, attack techniques, and indicators of compromise.
+Figure 2.2: Threat intelligence collection and analysis process
+As illustrated in Fig. 2.2, threat intelligence is gathered from multiple sources includ-
+ing URL analysis results, community reports, threat databases, historical scan records,
+and user submissions. The collected information is analyzed and transformed into ac-
+tionable security insights.
+Threat intelligence systems provide several advantages:
+RV College of Engineering®
+2025-26
+20
+
+===== PAGE 32 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Improved threat visibility
+ Faster identification of malicious activities
+ Better incident response capabilities
+ Enhanced decision-making support
+The integration of threat intelligence with analytical systems enables proactive detec-
+tion and mitigation of emerging cyber threats.
+2.3.1
+Threat Intelligence Sources
+Threat intelligence information can be obtained from various sources including public
+threat feeds, community-generated reports, domain intelligence databases, cybersecurity
+research publications, and historical attack records.
+The combination of multiple intelligence sources improves the reliability and effective-
+ness of cybersecurity analysis and supports comprehensive threat assessment.
+2.4
+AI-Based Threat Detection
+Artificial Intelligence (AI) has emerged as one of the most powerful technologies for
+cybersecurity applications. AI-based systems are capable of analyzing large volumes of
+threat data, identifying suspicious patterns, and detecting cyber attacks with improved
+speed and accuracy.
+Machine learning algorithms enable security systems to learn from historical threat
+information and identify previously unseen attack patterns. Unlike traditional rule-based
+systems, AI models can adapt to evolving cyber threats and continuously improve detec-
+tion performance.
+2.4.1
+Working Principle
+The AI-based threat detection workflow involves:
+ Threat data collection
+ Feature extraction
+ Model training
+ Threat classification
+RV College of Engineering®
+2025-26
+21
+
+===== PAGE 33 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Risk assessment
+ Continuous improvement
+During training, machine learning models learn relationships between threat indica-
+tors and known attack categories. Once trained, these models can analyze new inputs
+and classify suspicious resources according to their associated risk levels.
+Artificial intelligence significantly reduces manual analysis efforts while improving
+consistency, scalability, and detection accuracy. The integration of AI techniques within
+ThreatScan enhances the platform’s ability to identify malicious activities and provide
+meaningful cybersecurity insights.
+2.5
+URL and QR-Code Analysis Techniques
+URL analysis is a fundamental component of modern cybersecurity systems. Malicious
+URLs are frequently used in phishing attacks, malware distribution campaigns, credential
+theft operations, and fraudulent online activities. Attackers often disguise malicious links
+to resemble legitimate websites, making detection difficult for ordinary users.
+The ThreatScan platform performs URL analysis by examining various characteristics
+of submitted links, including domain structure, URL length, suspicious keywords, redirec-
+tion behavior, and reputation indicators. These characteristics help identify potentially
+harmful websites before users interact with them.
+Figure 2.3: URL and QR-code analysis workflow
+As shown in Fig. 2.3, the analysis workflow begins with URL extraction, followed
+by feature evaluation, threat scoring, classification, and report generation.
+This pro-
+cess enables rapid identification of suspicious resources and supports informed security
+decisions.
+RV College of Engineering®
+2025-26
+22
+
+===== PAGE 34 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+QR-code analysis extends these capabilities by decoding embedded URLs and eval-
+uating the extracted destinations. Since users cannot directly observe the contents of a
+QR code before scanning it, automated analysis provides an additional layer of security
+against fraudulent QR-code campaigns.
+Common parameters analyzed include:
+ Domain structure
+ URL length
+ Suspicious keywords
+ Redirect chains
+ Reputation indicators
+ Threat intelligence records
+These factors collectively contribute to determining the overall risk level associated
+with a resource.
+2.6
+Threat Intelligence Center
+The Threat Intelligence Center serves as the central repository for storing, managing,
+and analyzing cybersecurity information collected by the platform. It enables efficient
+management of threat records, scan results, community reports, and historical intelligence
+data.
+2.6.1
+Key Features
+ Threat intelligence management
+ Historical scan storage
+ Community report integration
+ Threat trend analysis
+ Risk assessment support
+The Threat Intelligence Center aggregates information from multiple platform mod-
+ules and provides a unified view of cybersecurity activity.
+RV College of Engineering®
+2025-26
+23
+
+===== PAGE 35 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+2.6.2
+Threat Indicators Stored
+The platform maintains various threat indicators that assist in future investigations
+and security assessments.
+Examples include:
+ Suspicious URLs
+ Malicious domains
+ Threat scores
+ Risk classifications
+ Community reports
+ Scan timestamps
+Maintaining historical intelligence improves threat visibility and supports long-term
+cybersecurity monitoring.
+2.7
+Web Application and Database Platform
+The proposed ThreatScan system utilizes a web-based architecture that enables users
+to access cybersecurity services through a centralized platform. The web application inte-
+grates threat analysis modules, visualization tools, reporting systems, and administrative
+functions within a single environment.
+The backend infrastructure is responsible for handling user requests, processing threat
+analysis tasks, managing data storage operations, and delivering results to the frontend
+interface.
+2.7.1
+Database Management
+A centralized PostgreSQL database is utilized for storing cybersecurity information
+generated during platform operation.
+The database maintains:
+ URL scan results
+ QR-code analysis records
+ Threat intelligence data
+RV College of Engineering®
+2025-26
+24
+
+===== PAGE 36 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Community reports
+ User activity logs
+ Historical threat information
+The use of structured database management ensures efficient retrieval, storage, and
+analysis of cybersecurity data.
+2.7.2
+Advantages of Centralized Storage
+ Improved data consistency
+ Faster retrieval of threat information
+ Historical intelligence preservation
+ Efficient reporting capabilities
+ Scalability for future expansion
+Centralized storage plays a critical role in maintaining system reliability and support-
+ing advanced analytical operations.
+2.8
+Development Technologies
+The development of ThreatScan involves multiple software technologies, frameworks,
+and programming tools. These technologies collectively support cybersecurity analysis,
+visualization, database management, and web application development.
+2.8.1
+Software Development
+Modern web technologies are used to develop the platform interface and backend
+services. The system integrates threat analysis mechanisms, visualization modules, and
+intelligence management capabilities within a unified framework.
+The development process emphasizes modular design, scalability, maintainability, and
+user accessibility.
+2.8.2
+Development Environment
+The following technologies are utilized during development:
+ TypeScript
+RV College of Engineering®
+2025-26
+25
+
+===== PAGE 37 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ React Framework
+ Node.js
+ Express.js
+ PostgreSQL Database
+ Drizzle ORM
+ Tailwind CSS
+ Vite Development Environment
+ Threat Intelligence APIs
+These technologies provide efficient development, testing, deployment, and mainte-
+nance capabilities for the platform.
+2.8.3
+Frontend Technologies
+The frontend interface is responsible for providing an interactive and user-friendly
+environment for cybersecurity analysis. Dashboard visualizations, threat maps, scan re-
+ports, and administrative interfaces are implemented using modern frontend frameworks.
+The frontend focuses on usability, responsiveness, and effective presentation of threat
+intelligence information.
+2.8.4
+Backend Technologies
+The backend infrastructure performs data processing, threat analysis, database com-
+munication, and API management. It serves as the core analytical engine of the ThreatScan
+platform and coordinates interactions among different modules.
+The backend architecture is designed to support scalability, performance, and future
+integration of advanced cybersecurity capabilities.
+2.9
+System Integration Concept
+The ThreatScan platform operates as an integrated cybersecurity ecosystem where
+multiple analytical modules, databases, intelligence repositories, and visualization com-
+ponents work together in coordination. The platform combines threat detection, intelli-
+gence management, risk assessment, data visualization, and reporting functionalities to
+provide a comprehensive cybersecurity analysis environment.
+RV College of Engineering®
+2025-26
+26
+
+===== PAGE 38 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Initially, URLs, QR codes, browser history files, or community threat reports are
+submitted through the web-based interface. These inputs are processed by the threat
+analysis engine, which evaluates threat indicators, generates risk scores, and performs
+classification. The analyzed information is subsequently stored within the centralized
+PostgreSQL database and made available to the Threat Intelligence Center for future
+reference.
+The collected intelligence data is then utilized by visualization modules such as the
+Global Threat Map, Threat Universe, Dashboard Analytics, and Scan History compo-
+nents. These modules provide users with meaningful insights regarding threat distribu-
+tions, attack trends, and cybersecurity risks. The integration of multiple analytical and
+visualization components enables efficient threat investigation and decision-making.
+Figure 2.4: System block diagram of the ThreatScan cyber threat detection and intelli-
+gence platform
+As illustrated in Fig. 2.4, the system consists of five major components: data acquisi-
+tion, threat analysis, intelligence management, database storage, and visualization. These
+modules operate together to provide automated cyber threat detection and intelligence
+generation.
+The integration of data collection, analytical processing, intelligence management,
+and visualization capabilities enables efficient identification of cyber threats and supports
+proactive cybersecurity practices.
+RV College of Engineering®
+2025-26
+27
+
+===== PAGE 39 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+2.10
+Use of Acronyms and Glossaries
+Examples:
+ URL: Uniform Resource Locator
+ QR: Quick Response
+ AI: Artificial Intelligence
+ ML: Machine Learning
+ API: Application Programming Interface
+ SQL: Structured Query Language
+ DBMS: Database Management System
+ ORM: Object Relational Mapping
+ DNS: Domain Name System
+ SSL: Secure Sockets Layer
+ HTTPS: HyperText Transfer Protocol Secure
+ IOC: Indicator of Compromise
+ OSINT: Open Source Intelligence
+ SOC: Security Operations Center
+ MITRE: MITRE Adversarial Tactics, Techniques and Common Knowledge Frame-
+work
+2.11
+Chapter Summary
+This chapter provided a detailed overview of the theoretical concepts and fundamen-
+tal principles required for the development of the ThreatScan platform. The concepts
+of cyber threat detection, threat classification, threat intelligence collection, artificial
+intelligence-based threat analysis, URL and QR-code security assessment, centralized
+intelligence management, web application architecture, database systems, development
+technologies, and system integration were discussed in detail.
+RV College of Engineering®
+2025-26
+28
+
+===== PAGE 40 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+The chapter established the theoretical foundation necessary for understanding the
+operation of the proposed cybersecurity platform. The integration of threat intelligence,
+automated analysis, visualization mechanisms, and centralized data management enables
+ThreatScan to provide comprehensive cyber threat detection and intelligence capabilities.
+These concepts form the basis for the system design, implementation methodology,
+and experimental evaluation presented in the subsequent chapters.
+RV College of Engineering®
+2025-26
+29
+
+===== PAGE 41 =====
+Chapter 3
+System Design and Implementation
+Methodology
+Experiential Learning Report
+2025-26
+
+===== PAGE 42 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+CHAPTER 3
+SYSTEM DESIGN AND IMPLEMENTATION
+METHODOLOGY
+The development of the proposed ThreatScan platform requires a systematic method-
+ology that integrates cyber threat analysis, threat intelligence management, artificial
+intelligence techniques, database systems, and interactive visualization modules into a
+unified framework. The design of the system is guided by performance requirements such
+as threat detection accuracy, efficient intelligence management, real-time risk assessment,
+scalable data storage, and user-friendly visualization capabilities. This chapter elaborates
+on the design specifications, analytical modeling, system architecture, and implementa-
+tion methodology adopted to achieve a reliable and efficient cyber threat detection and
+intelligence platform.
+3.1
+Specifications for the Design
+The design of the system is driven by both functional and operational requirements.
+These specifications ensure that the platform performs efficiently and reliably under dif-
+ferent usage scenarios.
+3.1.1
+Functional Requirements
+ The system must analyze URLs and identify potentially malicious resources.
+ It must decode and analyze QR codes for hidden cyber threats.
+ It must generate threat scores and risk classifications.
+ It must store threat intelligence records in a centralized database.
+ It must provide dashboard-based visualization and reporting.
+ It must support browser history analysis and bulk URL scanning.
+ It must allow users to submit community threat reports.
+3.1.2
+Operational Specifications
+ Threat analysis: Real-time or near real-time processing
+RV College of Engineering®
+2025-26
+31
+
+===== PAGE 43 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Data storage: PostgreSQL centralized database
+ Platform type: Web-based cybersecurity dashboard
+ Intelligence management: Centralized threat repository
+ Visualization support: Threat maps and network graphs
+These specifications form the basis for selecting software technologies and designing
+overall system behavior.
+3.2
+Pre-analysis and System Modeling
+Before implementation, the proposed platform is analyzed as a collection of interacting
+cybersecurity subsystems.
+Each subsystem is modeled according to its input-output
+behavior and contribution to the overall threat analysis process.
+3.2.1
+Threat Data Acquisition Model
+The data acquisition subsystem collects URLs, QR codes, browser history information,
+and user-generated threat reports.
+The effectiveness of threat detection depends on the quality of collected information
+and available threat indicators.
+Threat Detection Effectiveness ∝Quality of Threat Data
+where:
+ Threat data includes URLs, domains, QR-code destinations, and user reports.
+ Historical intelligence improves analytical accuracy.
+ Threat indicators influence classification performance.
+This model assumes availability of valid threat-related information for analysis.
+3.2.2
+Threat Analysis Model
+The threat analysis subsystem evaluates submitted resources using multiple indicators
+such as domain characteristics, suspicious keywords, URL structures, redirect behavior,
+and intelligence records.
+The subsystem receives cyber threat data as input and produces risk classifications
+as output.
+RV College of Engineering®
+2025-26
+32
+
+===== PAGE 44 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.2.3
+Threat Intelligence Model
+The Threat Intelligence Center is modeled as a centralized repository responsible for
+storing, managing, and retrieving threat information. It supports historical analysis and
+facilitates future investigations.
+3.3
+System Architecture
+The system architecture is modular and consists of the following primary components:
+ Data Acquisition Unit
+ Threat Analysis Engine
+ Threat Intelligence Center
+ Database and Storage Unit
+ Dashboard and Visualization Unit
+Figure 3.1: Overall architecture of the ThreatScan cyber threat detection platform
+As shown in Fig. 3.1, the proposed architecture consists of five major modules: data
+acquisition, threat analysis, intelligence management, database storage, and dashboard
+visualization. Submitted data is processed through the threat analysis engine, and the
+generated results are stored and displayed through the centralized monitoring platform.
+Each module interacts with the processing framework, forming an integrated system
+capable of intelligent threat detection and cybersecurity monitoring.
+RV College of Engineering®
+2025-26
+33
+
+===== PAGE 45 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.4
+Design Methodology
+The design methodology follows a sequential and iterative approach to ensure relia-
+bility, scalability, and analytical accuracy.
+Figure 3.2: Flowchart representing threat analysis and intelligence workflow
+As illustrated in Fig. 3.2, the cybersecurity analysis process follows a structured work-
+flow beginning with data acquisition and ending with intelligence generation and report-
+ing.
+RV College of Engineering®
+2025-26
+34
+
+===== PAGE 46 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.4.1
+Step 1: Data Acquisition
+Users submit URLs, QR codes, browser history files, or community reports through
+the platform interface. These inputs serve as the primary data source for threat analysis.
+Figure 3.3: Cyber threat data acquisition process
+As shown in Fig. 3.3, cyber threat information is collected from multiple sources and
+forwarded to the analytical engine for further processing.
+3.4.2
+Step 2: Threat Analysis
+Submitted resources are evaluated using cybersecurity analysis techniques. The plat-
+form examines URL characteristics, suspicious indicators, domain information, and threat
+intelligence records to identify potentially malicious behavior.
+3.4.3
+Step 3: Intelligence Evaluation
+The generated threat information is compared with historical intelligence records and
+risk indicators. This step enhances detection reliability and improves threat classification
+performance.
+3.4.4
+Step 4: Threat Classification
+Detected threats are categorized according to risk levels such as Low Risk, Medium
+Risk, and High Risk. Classification enables efficient prioritization of security actions and
+investigations.
+RV College of Engineering®
+2025-26
+35
+
+===== PAGE 47 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.4.5
+Step 5: Report Generation
+Threat analysis results are stored in the database and presented through dashboards,
+visualizations, and intelligence reports.
+Figure 3.4: Threat detection and cybersecurity decision-making process
+Fig. 3.4 illustrates the decision-making process adopted by the platform. Based on
+detected threat indicators and generated risk scores, resources are classified and corre-
+sponding recommendations are generated for users and administrators.
+RV College of Engineering®
+2025-26
+36
+
+===== PAGE 48 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.5
+Design Equations
+Mathematical analysis plays an important role in evaluating system performance and
+threat detection effectiveness.
+3.5.1
+Threat Detection Accuracy
+Accuracy = Correct Threat Classifications
+Total Classifications
+× 100
+This metric is used to evaluate the effectiveness of the threat analysis engine.
+3.5.2
+Threat Score Calculation
+Threat Score =
+n
+X
+i=1
+Indicator Weighti
+where each threat indicator contributes to the final risk assessment score.
+These equations assist in evaluating platform efficiency and analytical performance.
+3.6
+Experimental Techniques
+The system implementation involves several experimental techniques to ensure relia-
+bility and effectiveness.
+3.6.1
+Data Validation
+Submitted URLs, QR codes, and reports are validated before processing to ensure
+data quality and consistency.
+3.6.2
+Threat Indicator Analysis
+Threat indicators are extracted and evaluated to determine risk levels and generate
+intelligence insights.
+3.6.3
+System Optimization
+The analytical engine and database operations are optimized to improve processing
+speed and scalability.
+3.7
+System Integration Strategy
+Integration of multiple modules is achieved through coordinated operation between
+software components.
+RV College of Engineering®
+2025-26
+37
+
+===== PAGE 49 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Users submit cyber threat information.
+ Threat analysis engine evaluates inputs.
+ Intelligence center stores analytical results.
+ Database manages historical records.
+ Dashboard visualizes threat information.
+This coordinated operation ensures seamless functioning of the cybersecurity platform.
+3.8
+Implementation Considerations
+Several practical considerations are taken into account:
+ Threat intelligence availability
+ Network connectivity
+ Database performance
+ Scalability requirements
+ Computational resource availability
+These factors influence the design and performance of the platform.
+3.9
+Chapter Summary
+This chapter presented the detailed design methodology and analytical foundation
+of the ThreatScan platform. The specifications, system modeling, architectural design,
+threat analysis workflow, intelligence management strategy, and implementation method-
+ology were discussed to provide a comprehensive understanding of the proposed cyber-
+security system. The next chapter focuses on the practical implementation details and
+results obtained from the developed platform.
+3.10
+Dataset Preparation and Threat Intelligence De-
+velopment
+The implementation of the proposed ThreatScan cybersecurity platform is centered
+around the development of an intelligent threat analysis engine capable of identifying
+RV College of Engineering®
+2025-26
+38
+
+===== PAGE 50 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+malicious URLs, phishing domains, suspicious QR-code destinations, and other cyber
+threats. The platform combines threat intelligence techniques, heuristic analysis, risk
+scoring mechanisms, and database-driven intelligence management to provide compre-
+hensive cybersecurity monitoring and threat assessment capabilities.
+The threat intelligence repository was developed using a collection of URLs, domain
+records, QR-code destinations, community-generated reports, browser history records,
+and known cybersecurity indicators. These resources were utilized for developing, testing,
+and validating the threat analysis mechanisms implemented within the platform.
+The threat intelligence repository includes the following categories:
+ Phishing Websites
+ Malware Distribution Domains
+ Suspicious URLs
+ QR-Code Based Threats
+ Community Reported Threats
+ Legitimate Reference URLs
+The collected threat intelligence data was organized into structured database records
+for analysis, validation, historical tracking, and reporting purposes. A large collection
+of threat indicators and cybersecurity records was utilized during platform development
+and evaluation.
+RV College of Engineering®
+2025-26
+39
+
+===== PAGE 51 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Figure 3.5: Threat analysis results generated by the ThreatScan platform
+Fig. 3.5 presents sample threat analysis results generated by the ThreatScan plat-
+form. The figure demonstrates the system’s ability to evaluate URLs, identify malicious
+indicators, generate threat scores, and classify resources according to their cybersecurity
+risk level.
+3.10.1
+Threat Intelligence Analysis
+Prior to implementation, exploratory analysis was performed on the collected threat
+intelligence repository to understand threat distribution, risk category frequency, domain
+characteristics, and suspicious indicator patterns.
+The analysis helped ensure that the platform receives sufficient threat intelligence
+information from various categories and assists in improving analytical performance and
+classification reliability.
+RV College of Engineering®
+2025-26
+40
+
+===== PAGE 52 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Figure 3.6: Threat intelligence distribution and cybersecurity data analysis
+As shown in Fig. 3.6, the intelligence analysis provides information regarding threat
+category distribution, risk frequency, domain characteristics, and indicator statistics.
+This analysis helps identify cybersecurity trends and supports intelligence quality as-
+sessment before deployment.
+3.10.2
+Software Development Environment
+The ThreatScan platform was developed using modern web technologies and cyber-
+security analysis frameworks.
+The implementation environment consists of:
+ TypeScript Programming Language
+ React Frontend Framework
+ Node.js and Express Backend
+ PostgreSQL Database System
+RV College of Engineering®
+2025-26
+41
+
+===== PAGE 53 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Drizzle ORM
+ Docker Containerization Platform
+ Vite Development Environment
+The development process utilized modular software architecture, database-driven in-
+telligence management, and containerized deployment techniques to improve scalability,
+maintainability, and operational efficiency.
+3.11
+Software Implementation
+The software implementation follows a modular architecture consisting of threat acqui-
+sition, threat analysis, intelligence management, database operations, and visualization
+modules. Each module is designed to perform a specific cybersecurity function while
+interacting seamlessly with other components of the platform.
+3.11.1
+Initialization Phase
+During execution, the system performs the following initialization steps:
+ Establishing database connections
+ Loading threat intelligence records
+ Configuring analysis parameters
+ Initializing dashboard services
+ Activating visualization modules
+These initialization procedures ensure that the platform is prepared for threat analysis,
+intelligence management, and real-time monitoring operations.
+3.11.2
+Threat Analysis Workflow
+The threat analysis workflow consists of the following stages:
+ Data acquisition
+ URL and QR-code processing
+ Threat indicator extraction
+RV College of Engineering®
+2025-26
+42
+
+===== PAGE 54 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Risk score generation
+ Threat classification
+ Intelligence storage and reporting
+Figure 3.7: Threat analysis and intelligence generation workflow
+Fig. 3.7 illustrates the operational workflow of the ThreatScan platform. The figure
+demonstrates the progression of threat analysis from initial data acquisition to final in-
+telligence generation and reporting. The workflow ensures that every submitted resource
+is systematically evaluated using multiple cybersecurity indicators before classification.
+3.11.3
+Data Processing Logic
+Submitted cybersecurity resources undergo multiple processing operations including:
+ URL validation
+ Domain extraction
+ Threat indicator analysis
+ Risk score computation
+ Intelligence correlation
+These operations improve analytical reliability and support accurate threat classifica-
+tion across multiple categories of cyber threats.
+RV College of Engineering®
+2025-26
+43
+
+===== PAGE 55 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.11.4
+Threat Detection Logic
+The ThreatScan analysis engine evaluates submitted resources and identifies poten-
+tial cybersecurity threats using heuristic analysis and intelligence-based evaluation tech-
+niques.
+The platform identifies multiple threat categories including:
+ Phishing attacks
+ Malware distribution links
+ Suspicious domains
+ Fraudulent QR-code destinations
+ Social engineering resources
+Each analyzed resource is assigned a threat score representing the likelihood of ma-
+licious activity.
+The generated score is used to classify the resource according to its
+associated cybersecurity risk level.
+3.11.5
+Performance Evaluation Logic
+Platform performance is evaluated using standard cybersecurity analysis metrics such
+as:
+ Threat Detection Accuracy
+ False Positive Rate
+ False Negative Rate
+ Threat Classification Reliability
+The obtained results are used to assess the effectiveness of the threat analysis engine.
+The evaluation process focuses on ensuring accurate identification of malicious resources
+while minimizing incorrect classifications. The generated threat intelligence records also
+assist in validating analytical consistency and improving future detection performance.
+RV College of Engineering®
+2025-26
+44
+
+===== PAGE 56 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.12
+System Integration
+The overall ThreatScan framework operates through a coordinated sequence of cy-
+bersecurity analysis and intelligence management operations. Multiple software modules
+interact continuously to ensure efficient threat detection, intelligence generation, data
+storage, and visualization.
+The operational workflow of the platform can be summarized through the following
+sequence:
+1. URLs, QR codes, browser history records, or community reports are submitted.
+2. The submitted information is validated and processed.
+3. Threat indicators are extracted and evaluated.
+4. Risk scores are generated based on detected indicators.
+5. Resources are classified according to threat severity.
+6. Threat intelligence records are stored in the database.
+7. Results are visualized through dashboards and threat maps.
+Figure 3.8: Threat classification and cybersecurity evaluation results
+RV College of Engineering®
+2025-26
+45
+
+===== PAGE 57 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Fig. 3.8 presents the threat classification and evaluation results generated by the plat-
+form. The visualization illustrates how analyzed resources are distributed among different
+threat categories and risk levels. Such analytical outputs assist users in understanding
+cybersecurity risks and identifying potentially dangerous online resources.
+The integration of threat acquisition, intelligence management, risk assessment, and
+visualization modules enables automated cybersecurity monitoring and investigation.
+Each module contributes to the overall functionality of the platform and supports ef-
+ficient cyber threat management.
+3.13
+Top-Level Design
+The software architecture of the ThreatScan platform can be represented using mul-
+tiple logical layers, each responsible for a specific cybersecurity function.
+ Data Layer: Threat intelligence repository and cybersecurity records
+ Processing Layer: URL analysis and threat evaluation engine
+ Intelligence Layer: Threat intelligence management system
+ Analytics Layer: Risk scoring and threat classification
+ Visualization Layer: Dashboards, threat maps, and reporting modules
+The Data Layer is responsible for storing URLs, QR-code records, threat indicators,
+community reports, and historical intelligence information. It serves as the foundation
+for analytical and reporting operations.
+The Processing Layer performs URL validation, threat indicator extraction, QR-code
+analysis, and intelligence correlation. This layer acts as the primary analytical engine of
+the platform.
+The Intelligence Layer manages cybersecurity knowledge and historical threat records.
+It supports threat investigations, trend analysis, and long-term intelligence preservation.
+The Analytics Layer generates risk scores, classifications, and cybersecurity assess-
+ments using collected threat indicators and intelligence information.
+The Visualization Layer provides dashboards, graphical analytics, threat maps, scan
+history interfaces, and reporting capabilities. These visual tools improve user understand-
+ing and facilitate cybersecurity decision-making.
+RV College of Engineering®
+2025-26
+46
+
+===== PAGE 58 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Each layer contributes to effective cyber threat detection, analysis, visualization, and
+intelligence management.
+3.14
+Implementation Challenges
+Several challenges were encountered during the development and implementation of
+the ThreatScan platform. These challenges were associated with threat intelligence man-
+agement, cybersecurity analysis, database integration, and visualization of complex threat
+information.
+ Limited availability of verified threat intelligence datasets
+ Rapidly changing characteristics of malicious URLs and phishing domains
+ Detection of newly emerging threats without prior intelligence records
+ Integration of multiple cybersecurity modules within a unified platform
+ Efficient storage and retrieval of large volumes of threat intelligence data
+One of the major challenges was the dynamic nature of cyber threats. Attackers fre-
+quently modify domain names, phishing techniques, and malicious infrastructure, making
+it difficult to rely solely on static detection mechanisms. To address this issue, the plat-
+form incorporates heuristic analysis and risk-based evaluation techniques that consider
+multiple threat indicators simultaneously.
+Another challenge involved maintaining consistency across multiple platform mod-
+ules such as URL analysis, QR-code detection, browser history scanning, community
+reporting, and threat visualization. Careful software design and modular implementa-
+tion strategies were adopted to ensure seamless communication among different system
+components.
+Database performance and scalability also required special consideration.
+As the
+number of threat records, scan results, and intelligence entries increases over time, efficient
+database structures and optimized query mechanisms become essential.
+PostgreSQL
+and Drizzle ORM were utilized to support reliable storage and retrieval of cybersecurity
+information.
+These challenges were addressed through iterative development, extensive testing,
+modular software architecture, and continuous refinement of threat analysis mechanisms.
+RV College of Engineering®
+2025-26
+47
+
+===== PAGE 59 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+3.15
+Testing and Validation
+The developed ThreatScan platform was evaluated using multiple categories of cyber-
+security data and threat intelligence records. Testing was performed to verify the cor-
+rectness, reliability, and effectiveness of various analytical modules implemented within
+the system.
+The testing process involved:
+ URL threat analysis
+ QR-code security evaluation
+ Browser history scanning
+ Threat score verification
+ Dashboard functionality testing
+ Database validation
+ Threat visualization assessment
+The URL analysis module was tested using both legitimate and suspicious URLs
+to verify the effectiveness of threat classification mechanisms.
+The generated threat
+scores and risk categories were compared against known threat characteristics to ensure
+analytical consistency.
+The QR-code analysis module was evaluated using QR codes containing different
+categories of URLs. Testing verified the platform’s ability to decode QR codes correctly,
+extract embedded destinations, and perform accurate threat assessment.
+Browser history scanning functionality was validated by analyzing previously visited
+websites and generating cybersecurity assessments based on detected threat indicators.
+This testing ensured that the platform could effectively process large collections of URLs
+while maintaining analytical accuracy.
+The dashboard, Threat Universe visualization, and Global Threat Map modules were
+tested to verify correct display of threat intelligence information, cybersecurity statis-
+tics, and analytical outputs. The generated visualizations successfully represented threat
+distributions and supported intuitive interpretation of cybersecurity data.
+RV College of Engineering®
+2025-26
+48
+
+===== PAGE 60 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Database validation testing ensured that scan results, threat intelligence records, QR-
+code analyses, and community reports were stored and retrieved correctly. The platform
+demonstrated reliable database performance throughout the testing process.
+The evaluation results confirmed that the developed ThreatScan platform successfully
+performs cyber threat detection, threat intelligence management, visualization, and re-
+porting operations. The system demonstrated the ability to identify suspicious resources,
+generate meaningful risk assessments, and provide users with actionable cybersecurity
+insights.
+3.16
+Chapter Summary
+This chapter presented the implementation details of the ThreatScan cyber threat
+detection and intelligence platform. The threat intelligence preparation process, soft-
+ware architecture, analytical workflows, threat detection mechanisms, system integration
+strategies, implementation challenges, and testing procedures were discussed in detail.
+The chapter demonstrated how various platform modules including URL analysis,
+QR-code threat detection, browser history scanning, threat intelligence management,
+visualization systems, and database operations were integrated to form a comprehensive
+cybersecurity solution. The testing and validation results confirmed the effectiveness of
+the developed platform in performing automated cyber threat analysis and intelligence
+generation.
+The next chapter presents the experimental results, dashboard outputs, threat anal-
+ysis observations, performance evaluation, and detailed discussion of the outcomes ob-
+tained from the developed ThreatScan platform.
+RV College of Engineering®
+2025-26
+49
+
+===== PAGE 61 =====
+Chapter 4
+Results and Discussions
+Experiential Learning Report
+2025-26
+
+===== PAGE 62 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+CHAPTER 4
+RESULTS AND DISCUSSIONS
+The performance of the ThreatScan cyber threat detection and intelligence platform is
+evaluated through experimental observations and analytical interpretation. The obtained
+results demonstrate the effectiveness of the platform in identifying suspicious URLs, an-
+alyzing QR-code threats, managing threat intelligence records, and visualizing cyber-
+security information. This chapter presents the experimental results generated by the
+implemented platform, followed by a detailed discussion of system performance, observa-
+tions, and analytical insights derived from the evaluation process.
+4.1
+Experimental Results
+The platform was tested using various URLs, QR-code destinations, browser history
+records, and threat intelligence entries collected from different sources.
+The primary
+objective was to evaluate the capability of the platform to identify malicious resources,
+classify cyber threats, and generate meaningful cybersecurity insights.
+Figure 4.1: Threat analysis results generated by the ThreatScan platform
+Fig. 4.1 shows sample threat analysis results generated by the platform. The analy-
+sis engine successfully evaluates submitted resources and identifies suspicious indicators
+that may be associated with phishing attacks, malicious domains, malware distribution
+activities, and fraudulent online services.
+During testing, the platform successfully processed multiple categories of cybersecu-
+rity data under different operational conditions. The threat analysis engine demonstrated
+RV College of Engineering®
+2025-26
+51
+
+===== PAGE 63 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+the ability to evaluate URLs, QR-code destinations, and browser history records with sat-
+isfactory consistency and reliability.
+The cybersecurity analysis modules generated threat scores, risk classifications, and
+intelligence records for submitted resources. The obtained results indicate that the plat-
+form is capable of assisting users in identifying potentially harmful online resources and
+making informed security decisions.
+The dashboard interface successfully displayed threat intelligence information, analyt-
+ical statistics, scan history records, and cybersecurity visualizations in real time, enabling
+users to efficiently monitor platform activity and threat distributions.
+Figure 4.2: Dashboard displaying threat intelligence information and analysis results
+As shown in Fig. 4.2, the dashboard provides a centralized interface for viewing threat
+scores, scan results, intelligence records, community reports, and cybersecurity analytics.
+This assists users and administrators in understanding threat patterns and prioritizing
+security actions.
+4.2
+Simulation Results
+Although the platform primarily focuses on practical cybersecurity analysis, several
+evaluations were performed to validate threat detection effectiveness and intelligence man-
+agement capabilities.
+The URL analysis engine was evaluated using multiple categories of URLs contain-
+ing different threat characteristics. The generated risk scores and classifications were
+compared with manually verified observations to assess analytical consistency and clas-
+sification reliability.
+RV College of Engineering®
+2025-26
+52
+
+===== PAGE 64 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+The QR-code analysis module was tested using QR codes containing both legitimate
+and suspicious destinations. The evaluation confirmed the platform’s ability to success-
+fully decode QR codes, extract embedded URLs, and perform cybersecurity assessment
+of the identified destinations.
+The Browser History Scanner was also evaluated using previously visited URLs. The
+module successfully analyzed browser history records and generated meaningful threat
+assessments based on detected indicators and intelligence information.
+Figure 4.3: Threat severity classification and risk assessment results
+Fig. 4.3 illustrates the classification of analyzed resources according to their associated
+risk levels. Such categorization assists users in understanding cybersecurity threats and
+prioritizing mitigation activities.
+4.3
+Performance Comparison
+The performance of the proposed platform can be evaluated based on parameters
+such as threat detection reliability, classification consistency, response efficiency, database
+performance, and operational stability.
+RV College of Engineering®
+2025-26
+53
+
+===== PAGE 65 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+Table 4.1: Performance metrics of the ThreatScan platform
+Parameter
+Observed Value
+Remarks
+Threat Detection Reliability
+High
+Consistent threat identification
+Classification Accuracy
+High
+Effective risk categorization
+Database Performance
+High
+Fast data retrieval and storage
+Dashboard Responsiveness
+High
+Smooth visualization performance
+System Reliability
+High
+Stable platform operation
+The platform demonstrates satisfactory performance for a prototype cybersecurity
+implementation. Compared to manual URL verification and traditional threat investiga-
+tion approaches, the proposed system significantly improves analysis speed, intelligence
+management, and cybersecurity awareness.
+4.4
+Analysis of Results
+The results indicate that the integration of threat analysis, threat intelligence man-
+agement, cybersecurity visualization, and database-driven reporting has been successfully
+achieved. The platform efficiently processes submitted resources while maintaining reli-
+able threat classification and analytical performance.
+The URL analysis module effectively identifies suspicious domains, phishing attempts,
+malicious URLs, and potentially harmful online resources. Similarly, the QR-code analy-
+sis component successfully evaluates embedded destinations and generates corresponding
+risk assessments.
+The Browser History Scanner and Community Reporting modules further enhance
+the platform by supporting collaborative threat intelligence gathering and large-scale cy-
+bersecurity analysis. These features contribute to improved threat visibility and broader
+cybersecurity awareness.
+The centralized dashboard improves operational understanding by presenting ana-
+lytical results in an organized and user-friendly format. This enables users to review
+cybersecurity information efficiently and respond appropriately to identified threats.
+However, certain limitations were observed. The effectiveness of threat analysis de-
+pends on the availability of threat intelligence information, quality of submitted data,
+and the constantly evolving nature of cyber threats. Newly emerging attack techniques
+may occasionally require additional intelligence updates and analytical refinements.
+RV College of Engineering®
+2025-26
+54
+
+===== PAGE 66 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+4.5
+Interpretation of Results
+The experimental results confirm that the platform successfully meets its primary
+objectives of cyber threat detection, intelligence management, risk assessment, and cy-
+bersecurity visualization. The combination of automated threat analysis and centralized
+intelligence storage provides an effective framework for cybersecurity monitoring and in-
+vestigation.
+The implementation significantly reduces the effort required for manual threat as-
+sessment while improving accessibility of cybersecurity information. The integration of
+multiple analytical modules within a single platform simplifies threat management and
+improves overall operational efficiency.
+These results indicate that intelligent cybersecurity platforms can play an important
+role in improving digital security awareness, supporting threat investigations, and assist-
+ing users in identifying potentially harmful online resources.
+4.6
+Discussion
+The proposed ThreatScan platform successfully demonstrates the feasibility of an in-
+tegrated cyber threat detection and intelligence management framework. The modular
+architecture enables easy expansion and supports future integration of advanced cyber-
+security technologies.
+The current implementation serves as a proof of concept for intelligent cybersecurity
+monitoring systems.
+By combining threat intelligence, automated analysis, database
+management, and visualization techniques, the platform provides a practical solution for
+cyber threat identification and security awareness enhancement.
+Future enhancements may include machine learning-based threat prediction, real-time
+threat intelligence feeds, advanced geolocation analysis, cloud-based deployment, malware
+sandbox integration, and enterprise-scale monitoring capabilities. These improvements
+can further enhance platform effectiveness, scalability, and analytical accuracy.
+4.7
+Chapter Summary
+This chapter presented the experimental results and performance analysis of the
+ThreatScan cyber threat detection and intelligence platform. The platform was found
+to be effective in analyzing URLs, evaluating QR-code threats, managing intelligence
+records, and generating cybersecurity insights through automated analysis. The results
+RV College of Engineering®
+2025-26
+55
+
+===== PAGE 67 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+demonstrated reliable threat classification, efficient intelligence management, and stable
+operational performance, validating the effectiveness of the proposed approach. The next
+chapter concludes the report and outlines future directions for improving the platform.
+RV College of Engineering®
+2025-26
+56
+
+===== PAGE 68 =====
+Chapter 5
+Conclusion and Future Scope
+Experiential Learning Report
+2025-26
+
+===== PAGE 69 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+CHAPTER 5
+CONCLUSION AND FUTURE SCOPE
+The work presented in this report demonstrates the design and development of an
+intelligent cyber threat detection and intelligence platform that combines URL analysis,
+QR-code threat detection, threat intelligence management, cybersecurity visualization,
+and automated reporting into a unified system. The proposed ThreatScan platform is
+capable of identifying potentially malicious online resources, managing cyber threat in-
+formation, visualizing attack trends, and generating analytical insights in an efficient and
+reliable manner. The development process involved both analytical study and practi-
+cal implementation, ensuring that the platform is not only theoretically sound but also
+practically applicable to modern cybersecurity challenges. This chapter consolidates the
+outcomes of the project, evaluates how effectively the objectives have been achieved, and
+outlines possible directions for future enhancement.
+5.1
+Conclusion
+The primary motivation behind this project was to address the increasing number of
+cyber threats encountered by internet users, organizations, and digital platforms. Tradi-
+tional methods of identifying malicious URLs, phishing websites, and fraudulent online
+resources often require significant manual effort, cybersecurity expertise, and continuous
+monitoring. As cyberattacks become more sophisticated and widespread, there is a grow-
+ing need for intelligent systems capable of automating threat detection and cybersecurity
+analysis. The proposed ThreatScan platform addresses these challenges by introducing
+an integrated framework that combines threat intelligence, automated risk assessment,
+data visualization, and cybersecurity monitoring within a single environment.
+The system was designed with key objectives that include URL threat analysis, QR-
+code security evaluation, threat intelligence management, browser history assessment,
+bulk URL scanning, community-driven reporting, and cybersecurity visualization. These
+objectives were translated into a structured architecture consisting of data acquisition,
+threat analysis, intelligence management, database storage, reporting, and visualization
+modules.
+From an implementation perspective, the platform successfully integrates modern web
+technologies, database systems, and cybersecurity analysis techniques. The URL analysis
+RV College of Engineering®
+2025-26
+58
+
+===== PAGE 70 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+module effectively evaluates suspicious domains, malicious links, phishing attempts, and
+potentially harmful online resources.
+The QR-code analysis component complements
+traditional URL scanning by decoding QR-code contents and assessing the associated
+destinations for potential cybersecurity risks.
+The Threat Intelligence Center serves as a centralized repository for storing, manag-
+ing, and retrieving cybersecurity information. This component enables efficient organiza-
+tion of intelligence records while supporting future investigations and historical analysis.
+Additional modules such as Browser History Scanner, Bulk URL Scanner, Community
+Reports, and Administrative Analytics further enhance the platform by providing ad-
+vanced monitoring and analytical capabilities.
+The experimental results validate the effectiveness of the proposed approach. Testing
+demonstrated that the platform can successfully identify suspicious resources, generate
+threat scores, classify risks, and provide meaningful cybersecurity insights under different
+operational scenarios. The integration of multiple analytical modules improves threat vis-
+ibility and reduces dependence on manual investigation procedures. The dashboard inter-
+face successfully presents threat intelligence information, scan results, historical records,
+and analytical statistics in a user-friendly format.
+The platform also demonstrated reliable database performance, efficient intelligence
+management, and responsive visualization capabilities. Features such as threat maps,
+network visualizations, risk classification systems, and community reporting contribute to
+improved cybersecurity awareness and operational understanding. These results indicate
+that the platform provides a practical and scalable solution for modern cyber threat
+monitoring and intelligence management requirements.
+Overall, the project successfully demonstrates the feasibility of combining cyberse-
+curity analysis, threat intelligence management, database systems, and interactive vi-
+sualization techniques into a comprehensive cyber threat detection platform. The de-
+veloped system contributes toward improving cybersecurity awareness, enhancing threat
+investigation capabilities, and supporting proactive security decision-making in digital
+environments.
+5.2
+Future Scope
+Although the current implementation demonstrates a functional and effective cyber-
+security platform, several opportunities for future enhancement have been identified.
+RV College of Engineering®
+2025-26
+59
+
+===== PAGE 71 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+One important area for improvement is the enhancement of threat detection accuracy
+through the incorporation of larger and continuously updated threat intelligence datasets.
+Access to real-time threat feeds and external cybersecurity repositories can significantly
+improve analytical performance and detection reliability.
+Another potential enhancement involves the integration of advanced machine learn-
+ing and deep learning models capable of identifying previously unseen attack patterns.
+Artificial intelligence techniques can be utilized to improve threat classification, anomaly
+detection, and predictive cybersecurity analysis.
+The platform can also be extended through the incorporation of real-time monitoring
+capabilities. Continuous monitoring of network traffic, domain activities, and cyberse-
+curity events would enable proactive identification of emerging threats and suspicious
+behaviors.
+A significant future advancement lies in predictive threat intelligence. By analyzing
+historical threat records, user behavior patterns, and attack trends, machine learning
+algorithms can be developed to forecast potential cyber threats before they occur. This
+capability would allow organizations to implement preventive security measures and re-
+duce overall cyber risk.
+Cloud-based deployment and Internet of Things (IoT) integration represent another
+promising direction. Cloud-hosted cybersecurity services can facilitate large-scale deploy-
+ment, centralized monitoring, and improved scalability across multiple organizations and
+environments.
+Future systems may also integrate malware sandbox environments, phishing simu-
+lation modules, advanced geolocation analysis, and automated incident response capa-
+bilities. These technologies can further improve cybersecurity assessment accuracy and
+enhance threat investigation capabilities.
+Additional improvements may include mobile application support, enterprise security
+integration, automated threat intelligence sharing, enhanced reporting systems, blockchain-
+based intelligence validation, and scalable architectures capable of supporting large-scale
+cybersecurity operations.
+5.3
+Learning Outcomes of the Project
+ Developed a comprehensive understanding of cyber threat detection systems and
+threat intelligence management platforms.
+RV College of Engineering®
+2025-26
+60
+
+===== PAGE 72 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+ Gained practical experience in cybersecurity analysis, threat assessment, and mali-
+cious resource identification techniques.
+ Learned the principles and implementation of URL analysis, QR-code threat detec-
+tion, and cybersecurity monitoring workflows.
+ Acquired knowledge of database design, data storage, intelligence management, and
+automated reporting systems.
+ Understood the integration of web technologies, cybersecurity analytics, artificial
+intelligence models, and visualization dashboards.
+ Improved problem-solving skills through system design, implementation, testing,
+debugging, and performance optimization.
+ Gained exposure to modern cybersecurity practices, threat intelligence concepts,
+predictive security analysis, and large-scale cyber defense solutions.
+RV College of Engineering®
+2025-26
+61
+
+===== PAGE 73 =====
+Chapter 6
+References
+Experiential Learning Report
+2025-26
+
+===== PAGE 74 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+CHAPTER 6
+REFERENCES
+RV College of Engineering®
+2025-26
+63
+
+===== PAGE 75 =====
+BIBLIOGRAPHY
+[1] S. Garera, N. Provos, M. Chew and A. D. Rubin, “A Framework for Detection and
+Measurement of Phishing Attacks,” Proceedings of the ACM Workshop on Recurring
+Malcode, pp. 1–8, 2007.
+[2] J. Ma, L. Saul, S. Savage and G. Voelker, “Beyond Blacklists: Learning to Detect
+Malicious Web Sites from Suspicious URLs,” Proceedings of the ACM SIGKDD In-
+ternational Conference on Knowledge Discovery and Data Mining, pp. 1245–1254,
+2009.
+[3] N. Chou, R. Ledesma, Y. Teraguchi and J. C. Mitchell, “Client-Side Defense Against
+Web-Based Identity Theft,” Network and Distributed System Security Symposium
+(NDSS), 2004.
+[4] A. K. Jain and B. B. Gupta, “Phishing Detection: Analysis of Visual Similarity
+Based Approaches,” Security and Communication Networks, vol. 10, no. 13, pp.
+2168–2181, 2017.
+[5] M. Khonji, Y. Iraqi and A. Jones, “Phishing Detection: A Literature Survey,” IEEE
+Communications Surveys & Tutorials, vol. 15, no. 4, pp. 2091–2121, 2013.
+[6] Google Safe Browsing Team, “Google Safe Browsing Documentation,” Available
+online: https://safebrowsing.google.com
+[7] VirusTotal,
+“VirusTotal
+API
+Documentation,”
+Available
+online:
+https://developers.virustotal.com
+[8] Open Web Application Security Project (OWASP), “OWASP Top 10 Web Applica-
+tion Security Risks,” OWASP Foundation, 2021.
+[9] C. Seifert, Malware Analysis and Detection Engineering, No Starch Press, 2023.
+[10] W. Stallings, Network Security Essentials: Applications and Standards, 7th ed., Pear-
+son Education, 2021.
+64
+
+===== PAGE 76 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+[11] E. Alshaer, A. Hendi and M. Alhammadi, “Machine Learning Based URL Classi-
+fication for Cybersecurity Applications,” IEEE Access, vol. 10, pp. 46521–46535,
+2022.
+[12] S. Marchal, J. Francois, R. State and T. Engel, “PhishStorm: Detecting Phishing
+with Streaming Analytics,” IEEE Transactions on Network and Service Manage-
+ment, vol. 11, no. 4, pp. 458–471, 2014.
+[13] M. Aburrous, M. Hossain, K. Dahal and F. Thabtah, “Intelligent Phishing Detection
+System for e-Banking Using Fuzzy Data Mining,” Expert Systems with Applications,
+vol. 37, no. 12, pp. 7913–7921, 2010.
+[14] A. Verma and A. Das, “Detection of Malicious URLs Using Machine Learning Tech-
+niques,” Procedia Computer Science, vol. 132, pp. 1115–1124, 2018.
+[15] R. S. Sutton and A. G. Barto, Reinforcement Learning: An Introduction, 2nd ed.,
+MIT Press, 2018.
+[16] I. Goodfellow, Y. Bengio and A. Courville, Deep Learning, MIT Press, 2016.
+[17] F. Chollet, Deep Learning with Python, 2nd ed., Manning Publications, 2021.
+[18] M. Bishop, Computer Security: Art and Science, 2nd ed., Addison-Wesley, 2018.
+[19] C. Paar and J. Pelzl, Understanding Cryptography, Springer, 2010.
+[20] NIST, “Cybersecurity Framework 2.0,” National Institute of Standards and Tech-
+nology, 2024.
+[21] MITRE
+Corporation,
+“MITRE
+ATTACK
+Framework,”
+Available
+online:
+https://attack.mitre.org
+[22] AbuseIPDB,
+“AbuseIPDB
+API
+Documentation,”
+Available
+online:
+https://www.abuseipdb.com
+[23] Shodan,
+“Shodan
+Developer
+API
+Documentation,”
+Available
+online:
+https://developer.shodan.io
+[24] OpenCV Development Team, “OpenCV Library Documentation,” Available online:
+https://opencv.org
+RV College of Engineering®
+2025-26
+65
+
+===== PAGE 77 =====
+ThreatLens: Real-Time Cyber Threat Analysis and Intelligence Platform
+[25] G. Jocher, A. Chaurasia and J. Qiu, “Ultralytics Documentation,” Ultralytics, 2025.
+[26] A. Aleroud and L. Zhou, “Phishing Environments, Techniques and Countermeasures:
+A Survey,” Computers & Security, vol. 68, pp. 160–196, 2017.
+[27] P. Prakash, M. Kumar, R. Kompella and M. Gupta, “PhishNet: Predictive Black-
+listing to Detect Phishing Attacks,” IEEE INFOCOM, pp. 1–5, 2010.
+[28] A. Le, A. Markopoulou and M. Faloutsos, “PhishDef: URL Names Say It All,” IEEE
+INFOCOM, pp. 191–195, 2011.
+[29] Cloudflare,
+“Cloudflare
+Radar
+Security
+Insights,”
+Available
+online:
+https://radar.cloudflare.com
+[30] OWASP Foundation, “OWASP QR Code Security Guidelines,” OWASP Community
+Resources, 2024.
+RV College of Engineering®
+2025-26
+66

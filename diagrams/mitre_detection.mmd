@@ -1,0 +1,42 @@
+flowchart TD
+    classDef decision fill:#7b1111,stroke:#e94560,color:#fff,font-size:11px
+    classDef process fill:#16213e,stroke:#4fc3f7,color:#fff,font-size:11px
+    classDef result fill:#0f3460,stroke:#7c4dff,color:#fff,font-size:11px
+    classDef start fill:#1a4a2e,stroke:#66bb6a,color:#fff,font-size:12px
+
+    S(["Incoming\ntypes.Event"]):::start
+
+    D1{"EventType?"}:::decision
+
+    P_login["EventLoginSuccess\n→ T1078 Valid Accounts\n→ T1021.004 (if SSH)"]:::process
+    P_exploit["EventExploit\n→ T1190 Public-Facing App"]:::process
+    P_scan["EventScan\n→ T1595 Active Scanning"]:::process
+    P_upload["EventFileUpload\n→ T1105 Tool Transfer"]:::process
+    P_cmd["EventCommand\n→ T1059.004 Unix Shell\n+ sub-pattern match"]:::process
+
+    subgraph CMD_PATTERNS["Command Sub-Pattern Matching"]
+        C1["uname/id/whoami/passwd\n→ T1082 Sys Info Discovery"]:::process
+        C2["ls/find/cat/head\n→ T1083 File Discovery"]:::process
+        C3["ifconfig/ip addr/netstat\n→ T1016 Net Config Discovery"]:::process
+        C4["ps/top/pstree/pgrep\n→ T1057 Process Discovery"]:::process
+        C5["wget/curl/fetch/tftp\n→ T1105 Tool Transfer"]:::process
+        C6["crontab/etc/cron\n→ T1053.003 Cron"]:::process
+        C7["xmrig/stratum/cryptonight\n→ T1496 Resource Hijacking"]:::process
+    end
+
+    subgraph SLIDING["Multi-Event Sliding Windows"]
+        SW1["Auth hits ≥ 5\nin 5-minute window\n→ T1110 Brute Force"]:::process
+        SW2["Distinct services ≥ 3\nin 60-second window\n→ T1046 Service Scan"]:::process
+    end
+
+    R(["MITREDetection[]\narray returned\nto Processor"]):::result
+
+    S --> D1
+    D1 -->|"login.success"| P_login
+    D1 -->|"exploit.attempt"| P_exploit
+    D1 -->|"scan.detected"| P_scan
+    D1 -->|"file.upload"| P_upload
+    D1 -->|"command.input"| P_cmd
+    P_cmd --> CMD_PATTERNS
+    S -->|"All events"| SLIDING
+    P_login & P_exploit & P_scan & P_upload & CMD_PATTERNS & SLIDING --> R

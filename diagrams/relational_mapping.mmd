@@ -1,0 +1,23 @@
+flowchart LR
+    classDef table fill:#16213e,stroke:#4fc3f7,stroke-width:2px,color:#ffffff,font-size:11px
+    classDef pk fill:#0f3460,stroke:#7c4dff,stroke-width:1px,color:#ffffff,font-size:10px
+
+    T1["SENSORS\n──────────────\nPK: id TEXT\n──────────────\nhostname TEXT\nregion TEXT\npublic_ip TEXT\nservices TEXT[]\nstarted_at TIMESTAMPTZ\nstatus TEXT"]:::table
+
+    T2["EVENTS\n──────────────\nPK: id UUID\nFK: session_id → SESSIONS\nFK: sensor_id → SENSORS\n──────────────\ntimestamp TIMESTAMPTZ\nservice_type service_type\nevent_type event_type\nsource_ip TEXT\ndest_port INT\ngeo JSONB\ntags TEXT[]"]:::table
+
+    T3["SESSIONS\n──────────────\nPK: id TEXT\nFK: sensor_id → SENSORS\n──────────────\nstarted_at TIMESTAMPTZ\nservice_type service_type\nsource_ip TEXT\nlogin_success BOOL\nusername TEXT\ncommand_count INT\nmitre_techniques TEXT[]\nthreat_score INT"]:::table
+
+    T4["ATTACKERS\n──────────────\nPK: id BIGSERIAL\nUNIQUE: ip TEXT\n──────────────\nfirst_seen TIMESTAMPTZ\nlast_seen TIMESTAMPTZ\ntotal_events BIGINT\ncountry_code TEXT\nlatitude DOUBLE\nlongitude DOUBLE\nthreat_score INT\ntool_family TEXT"]:::table
+
+    T5["CREDENTIALS\n──────────────\nPK: id BIGSERIAL\nFK: session_id → SESSIONS\n──────────────\ntimestamp TIMESTAMPTZ\nservice_type service_type\nsource_ip TEXT\nusername TEXT\npassword TEXT\npublic_key TEXT\nauth_method TEXT\nsuccess BOOL"]:::table
+
+    T6["MITRE_DETECTIONS\n──────────────\nPK: id BIGSERIAL\nFK: session_id → SESSIONS\n──────────────\ntechnique_id TEXT\ntactic TEXT\nconfidence INT\nsource_ip TEXT\nservice_type service_type\nevidence TEXT\ndetected_at TIMESTAMPTZ"]:::table
+
+    T7["IOCS\n──────────────\nPK: id BIGSERIAL\nUNIQUE: (type, value)\n──────────────\ntype ioc_type\nvalue TEXT\nfirst_seen TIMESTAMPTZ\nlast_seen TIMESTAMPTZ\nsight_count INT\nconfidence INT\nsource TEXT\ntags TEXT[]"]:::table
+
+    T1 -->|"1 : N"| T3
+    T1 -->|"1 : N"| T2
+    T3 -->|"1 : N"| T2
+    T3 -->|"1 : N"| T5
+    T3 -->|"1 : N"| T6

@@ -1,0 +1,21 @@
+flowchart LR
+    classDef entity fill:#1a1a2e,stroke:#e94560,stroke-width:2px,color:#ffffff,font-family:Arial,font-size:14px
+    classDef process fill:#16213e,stroke:#0f3460,stroke-width:2px,color:#ffffff,font-family:Arial,font-size:14px
+    classDef datastore fill:#0f3460,stroke:#533483,stroke-width:2px,color:#ffffff,font-family:Arial,font-size:14px
+
+    A([🔴 Attacker\nExternal Entity]):::entity
+    B([🟢 Security Analyst\nExternal Entity]):::entity
+
+    P1[["HIVE\nHoneypot Network\nSystem"]]:::process
+
+    DS1[(PostgreSQL\nDatabase)]:::datastore
+    DS2[(Redis\nStream)]:::datastore
+
+    A -->|"TCP connections, credentials,\ncommands, file uploads"| P1
+    P1 -->|"Protocol responses\n(fake banners, shells, greetings)"| A
+    P1 -->|"Enriched events, sessions,\nattackers, IOCs, detections"| DS1
+    P1 -->|"Real-time event stream"| DS2
+    DS1 -->|"Historical query results"| B
+    DS2 -->|"Live WebSocket feed"| B
+    B -->|"Dashboard requests,\nexport commands"| P1
+    P1 -->|"Dashboard pages,\nSTIX/blocklist exports"| B

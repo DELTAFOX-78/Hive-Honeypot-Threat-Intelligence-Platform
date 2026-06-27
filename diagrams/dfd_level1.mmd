@@ -1,0 +1,41 @@
+flowchart TB
+    classDef entity fill:#1a1a2e,stroke:#e94560,stroke-width:2px,color:#ffffff,font-size:12px
+    classDef process fill:#16213e,stroke:#4fc3f7,stroke-width:2px,color:#ffffff,font-size:12px
+    classDef store fill:#0f3460,stroke:#7c4dff,stroke-width:2px,color:#ffffff,font-size:11px
+
+    ATK([Attacker]):::entity
+    ANL([Security Analyst]):::entity
+
+    P1["1.0\nProtocol\nEmulation\nEngine"]:::process
+    P2["2.0\nEvent\nBus &\nFan-out"]:::process
+    P3["3.0\nGeoIP\nResolution"]:::process
+    P4["4.0\nMITRE ATT&CK\nDetection"]:::process
+    P5["5.0\nIOC\nExtraction"]:::process
+    P6["6.0\nData\nPersistence"]:::process
+    P7["7.0\nReal-Time\nStreaming"]:::process
+    P8["8.0\nREST API\n& Dashboard"]:::process
+
+    DS1[(Events DB)]:::store
+    DS2[(Sessions DB)]:::store
+    DS3[(Attackers DB)]:::store
+    DS4[(MITRE DB)]:::store
+    DS5[(IOCs DB)]:::store
+    DS6[(Redis Stream)]:::store
+
+    ATK -->|"TCP connections,\nprotocol payloads"| P1
+    P1 -->|"Typed Event structs"| P2
+    P2 -->|"Buffered events"| P3
+    P3 -->|"Geo-enriched events"| P4
+    P4 -->|"Events + detections"| P5
+    P5 -->|"Events + IOCs + detections"| P6
+    P6 --> DS1
+    P6 --> DS2
+    P6 --> DS3
+    P6 --> DS4
+    P6 --> DS5
+    P6 -->|"Publish enriched event"| P7
+    P7 --> DS6
+    DS6 -->|"XREAD stream"| P8
+    DS1 & DS2 & DS3 & DS4 & DS5 -->|"REST queries"| P8
+    P8 -->|"JSON responses,\nWebSocket frames"| ANL
+    ANL -->|"Dashboard requests,\nexport queries"| P8

@@ -1,0 +1,52 @@
+sequenceDiagram
+    autonumber
+    participant ATK as Attacker
+    participant EMU as Protocol Emulator
+    participant BUS as Event Bus
+    participant WRK as Worker Pool (×4)
+    participant GEO as GeoIP Resolver
+    participant MIT as MITRE Detector
+    participant IOC as IOC Extractor
+    participant PGX as PostgreSQL
+    participant RDS as Redis Stream
+    participant WS as WebSocket Handler
+    participant UI as React Dashboard
+
+    ATK->>EMU: TCP connect + protocol payload
+    activate EMU
+    EMU->>EMU: Parse protocol, extract credentials/commands
+    EMU->>BUS: bus.Publish(TopicAll, event)
+    deactivate EMU
+
+    activate BUS
+    Note over BUS: RLock subscribers,<br/>non-blocking channel send
+    BUS->>WRK: Forward via buffered channel
+    deactivate BUS
+
+    activate WRK
+    WRK->>GEO: Resolve(event.SourceIP)
+    GEO-->>WRK: GeoInfo{Country, City, Lat/Lon, ASN}
+
+    WRK->>MIT: Detect(event)
+    MIT-->>WRK: []MITREDetection
+
+    WRK->>IOC: Extract(event)
+    IOC-->>WRK: []IOC
+
+    WRK->>PGX: InsertEvent(event)
+    WRK->>PGX: InsertCredential(credential)
+    WRK->>PGX: InsertDetections(detections)
+    WRK->>PGX: UpsertAttacker(attacker)
+    WRK->>PGX: UpsertIOC(iocs)
+
+    WRK->>RDS: XADD honeypot:events event_json
+    deactivate WRK
+
+    activate WS
+    RDS-->>WS: XREAD (blocking, 100ms timeout)
+    WS->>UI: WebSocket JSON frame
+    deactivate WS
+
+    activate UI
+    Note over UI: Zustand store prepends event<br/>to ring buffer (cap 1000)<br/>React re-renders dashboard
+    deactivate UI

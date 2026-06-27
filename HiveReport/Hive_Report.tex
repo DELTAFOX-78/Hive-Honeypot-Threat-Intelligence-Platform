@@ -1,0 +1,1773 @@
+%==============================================================================
+%  Hive: Honeypot Threat Intelligence Platform
+%  NPS EL Project Report  --  self-contained build (RVCE / IDP style)
+%  Structure mirrors Report (1).pdf (ThreatLens); content describes the Hive
+%  multi-protocol honeypot network. Compile with: tectonic Hive_Report.tex
+%==============================================================================
+\documentclass[12pt,oneside,a4paper]{book}
+
+\usepackage[a4paper,top=1.0in,bottom=1.0in,left=1.4in,right=1.0in]{geometry}
+\usepackage{mathptmx}            % Times New Roman style body font
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage{background}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tocloft}
+
+%--- captions -----------------------------------------------------------------
+\captionsetup{font=small,labelfont=bf,labelsep=colon,justification=centering}
+
+%--- figure sizing helper (never overflows the text block) --------------------
+\newcommand{\figimg}[1]{%
+  \includegraphics[width=\textwidth,height=0.74\textheight,keepaspectratio]{#1}}
+\newcommand{\rmark}{\textsuperscript{\textregistered}}
+
+%--- rectangular page border (use on selected pages only) ---------------------
+\newcommand{\pageborder}{%
+  \begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=0.8pt]
+    ([xshift=1.4cm,yshift=1.4cm]current page.south west) rectangle
+    ([xshift=-1.4cm,yshift=-1.4cm]current page.north east);
+  \end{tikzpicture}}
+
+%--- chapter / section heading style ------------------------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\centering\bfseries}
+  {\Large CHAPTER \thechapter}{8pt}{\LARGE\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{6pt}{24pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{0.6em}{}
+
+%--- running header / footer --------------------------------------------------
+\fancypagestyle{mplain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \fancyhead[L]{\small\itshape Hive: Honeypot Threat Intelligence Platform}
+  \fancyfoot[L]{\small RV College of Engineering\rmark}
+  \fancyfoot[C]{\small 2025-26}
+  \fancyfoot[R]{\small\thepage}
+}
+\fancypagestyle{fplain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0pt}
+  \fancyfoot[C]{\small\thepage}
+}
+
+%--- watermark on body pages (RV crest, faded) --------------------------------
+\backgroundsetup{scale=1, angle=0, opacity=1, color=black, firstpage=false,
+  contents={%
+  \begin{tikzpicture}[remember picture,overlay]
+  % faded RV crest watermark (all body pages)
+  \node[opacity=0.30] at (current page.center)
+    {\includegraphics[width=0.6\textwidth]{figures/rv_watermark.png}};
+  \end{tikzpicture}}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+%==============================================================================
+\begin{document}
+
+%------------------------------------------------------------------- TITLE PAGE
+\begin{titlepage}
+\thispagestyle{empty}
+\pageborder  % page 1 (cover)
+\begin{center}
+\includegraphics[width=\textwidth]{figures/rv_header.png}\\[14pt]
+{\hrule height 0.8pt}\vspace{18pt}
+
+{\LARGE\bfseries Hive: Honeypot Threat Intelligence Platform}\\[10pt]
+{\large Real-Time Multi-Protocol Honeypot Network with MITRE ATT\&CK Detection and IOC Extraction}\\[26pt]
+
+{\large\bfseries NPS EL Project Report}\\[18pt]
+{\large Submitted by,}\\[10pt]
+
+{\large \textbf{$<$Student~Name~1$>$}\quad $<$USN~1$>$}\\[4pt]
+{\large \textbf{$<$Student~Name~2$>$}\quad $<$USN~2$>$}\\[4pt]
+{\large \textbf{$<$Student~Name~3$>$}\quad $<$USN~3$>$}\\[22pt]
+
+{\large Under the guidance of}\\[8pt]
+{\large \textbf{$<$Guide~Name$>$}}\\[2pt]
+{\large $<$Designation$>$}\\[2pt]
+{\large Dept. of CSE}\\[2pt]
+{\large RV College of Engineering\rmark}\\[26pt]
+
+{\large In partial fulfillment of the requirements for the degree of}\\[6pt]
+{\large \textbf{Bachelor of Engineering in respective departments}}\\[18pt]
+{\large\bfseries 2025-26}
+\end{center}
+\end{titlepage}
+
+\frontmatter
+\pagestyle{fplain}
+\begin{spacing}{1.5}
+
+%----------------------------------------------------------------- CERTIFICATE
+\thispagestyle{empty}
+\pageborder  % page 2 (certificate)
+\begin{center}
+{\large\bfseries RV College of Engineering\rmark, Bengaluru}\\
+{\small (Autonomous Institution Affiliated to VTU, Belagavi)}\\[6pt]
+\includegraphics[width=0.42\textwidth]{figures/rv_watermark.png}\\[6pt]
+{\Large\bfseries CERTIFICATE}
+\end{center}
+\vspace{6pt}
+
+Certified that the NPS EL project work titled \textbf{Hive: Honeypot Threat
+Intelligence Platform} is carried out by \textbf{$<$Student~Name~1$>$ ($<$USN~1$>$)},
+\textbf{$<$Student~Name~2$>$ ($<$USN~2$>$)} and \textbf{$<$Student~Name~3$>$ ($<$USN~3$>$)}
+who are bonafide students of RV College of Engineering, Bengaluru, in partial
+fulfillment of the requirements for the degree of Bachelor of Engineering in
+respective departments during the year 2025-26. It is certified that all
+corrections/suggestions indicated for the Internal Assessment have been
+incorporated in the NPS EL project report deposited in the departmental library.
+The NPS EL project report has been approved as it satisfies the academic
+requirements in respect of NPS EL project work prescribed by the institution for
+the said degree.
+
+\vspace{40pt}
+\noindent
+\begin{tabular}{@{}p{0.5\textwidth}p{0.45\textwidth}@{}}
+\hrulefill & \hrulefill \\
+\textbf{$<$Guide~Name$>$} & \textbf{Dr. Shanta Rangaswamy} \\
+Guide & Head of the Department \\[40pt]
+\hrulefill & \hrulefill \\
+\textbf{Dr. M.~V.~Renukadevi} & \textbf{Dr. K.~N.~Subramanya} \\
+Dean Academics & Principal \\
+\end{tabular}
+
+\vspace{30pt}
+\begin{center}\textbf{External Viva}\end{center}
+\noindent
+\begin{tabular}{@{}p{0.55\textwidth}p{0.4\textwidth}@{}}
+\textbf{Name of Examiners} & \textbf{Signature with Date} \\[18pt]
+1. & \\[18pt]
+2. & \\
+\end{tabular}
+
+%----------------------------------------------------------------- DECLARATION
+\newpage
+\thispagestyle{empty}
+\pageborder  % page 3 (declaration)
+\begin{center}{\Large\bfseries DECLARATION}\end{center}
+\vspace{6pt}
+
+We, \textbf{$<$Student~Name~1$>$}, \textbf{$<$Student~Name~2$>$} and
+\textbf{$<$Student~Name~3$>$}, students of sixth semester B.E., RV College of
+Engineering, Bengaluru, hereby declare that the project titled
+\textit{`Hive: Honeypot Threat Intelligence Platform'} has been carried out by us
+and submitted in partial fulfilment for the award of degree of Bachelor of
+Engineering in respective departments during the year 2025-26.
+
+Further we declare that the content of the dissertation has not been submitted
+previously by anybody for the award of any degree or diploma to any other
+university.
+
+We also declare that any Intellectual Property Rights generated out of this
+project carried out at RVCE will be the property of RV College of Engineering,
+Bengaluru and We will be one of the authors of the same.
+
+\vspace{14pt}
+Place: Bengaluru\\
+Date:
+
+\vspace{24pt}
+\noindent
+\begin{tabular}{@{}p{0.08\textwidth}p{0.55\textwidth}p{0.3\textwidth}@{}}
+ & \textbf{Name} & \textbf{Signature} \\[14pt]
+1. & $<$Student~Name~1$>$ ($<$USN~1$>$) & \\[14pt]
+2. & $<$Student~Name~2$>$ ($<$USN~2$>$) & \\[14pt]
+3. & $<$Student~Name~3$>$ ($<$USN~3$>$) & \\
+\end{tabular}
+
+%------------------------------------------------------------- ACKNOWLEDGEMENT
+\newpage
+\thispagestyle{empty}
+\begin{center}{\Large\bfseries ACKNOWLEDGEMENTS}\end{center}
+\vspace{6pt}
+
+We are indebted to our guide, \textbf{$<$Guide~Name$>$}, $<$Designation$>$,
+Department of CSE, RVCE for the wholehearted support, suggestions and invaluable
+advice throughout our project work and also helped in the preparation of this
+thesis.
+
+Our sincere thanks to \textbf{Dr. Shanta Rangaswamy}, Professor and Head,
+Department of Computer Science and Engineering, RVCE for the support and
+encouragement.
+
+We are deeply grateful to \textbf{Dr. M.~V.~Renukadevi}, Professor and Dean
+Academics, RVCE, for the continuous support in the successful execution of this
+project.
+
+We express sincere gratitude to our beloved Professor and Vice Principal,
+\textbf{Dr. K.~S.~Geetha}, RVCE and Principal, \textbf{Dr. K.~N.~Subramanya},
+RVCE for the appreciation towards this project work.
+
+Lastly, we take this opportunity to thank our family members and friends who
+provided all the backup support throughout the project work.
+
+%---------------------------------------------------------------- ABSTRACT
+\newpage
+\pagenumbering{roman}
+\pagestyle{fplain}
+\chapter*{Abstract}
+\thispagestyle{fplain}
+\pageborder  % border on the Abstract page (must come AFTER \chapter*)
+\addcontentsline{toc}{chapter}{Abstract}
+
+The rapid expansion of internet-exposed services, cloud workloads and connected
+infrastructure has dramatically widened the attack surface available to malicious
+actors, who continuously probe networks with automated scanners, credential
+brute-force tools and exploitation frameworks. Traditional defensive instruments
+such as firewalls and intrusion-detection systems report \emph{that} a host has
+been scanned, but reveal very little about \emph{how} an adversary behaves once
+they believe they have gained access. This report addresses that visibility gap
+through the design and implementation of \textbf{Hive: Honeypot Threat
+Intelligence Platform}, a multi-protocol honeypot network that deliberately
+exposes six realistic decoy services---SSH, HTTP, FTP, SMB, MySQL and
+Redis---to capture, analyse and contextualise attacker behaviour in a safe and
+fully sandboxed environment. Because a honeypot carries no legitimate traffic,
+every connection it receives is, by definition, suspicious; Hive converts this
+high-signal property into structured, actionable threat intelligence. The
+platform records each interaction as a typed event, enriches it with
+geolocation, maps observed behaviour to the MITRE ATT\&CK framework, extracts
+Indicators of Compromise (IOCs), and presents everything through a real-time
+analytical dashboard.
+
+The design and implementation of the platform were validated through a series of
+controlled attack scenarios spanning reconnaissance, credential brute forcing,
+command execution, file upload and service-specific exploitation. Captured
+interactions were processed by an event-driven enrichment pipeline and persisted
+in a partitioned PostgreSQL database, while a Redis stream fanned live events to
+the dashboard. The system successfully reconstructed attacker sessions, attributed
+them to geographic origins and tooling families, classified observed techniques
+against the ATT\&CK matrix, and exported the resulting intelligence as STIX~2.1
+bundles and firewall blocklists. The results demonstrate that combining
+multi-protocol deception, automated technique detection and threat-intelligence
+export provides a practical, scalable and low-cost approach for studying
+adversary tradecraft, enriching defensive controls and improving overall security
+awareness in contemporary computing environments.
+
+%---------------------------------------------------------------- TOC / LOF / LOT
+\newpage
+\tableofcontents
+\newpage
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\newpage
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+%---------------------------------------------------------------- ABBREVIATIONS
+\newpage
+\chapter*{Abbreviations}
+\addcontentsline{toc}{chapter}{Abbreviations}
+\begin{spacing}{1.3}
+\begin{longtable}{@{}p{0.22\textwidth}p{0.72\textwidth}@{}}
+\textbf{IOC}   & Indicator of Compromise \\
+\textbf{TTP}   & Tactics, Techniques and Procedures \\
+\textbf{ATT\&CK} & Adversarial Tactics, Techniques and Common Knowledge \\
+\textbf{SSH}   & Secure Shell \\
+\textbf{HTTP}  & Hypertext Transfer Protocol \\
+\textbf{FTP}   & File Transfer Protocol \\
+\textbf{SMB}   & Server Message Block \\
+\textbf{RESP}  & REdis Serialization Protocol \\
+\textbf{SOC}   & Security Operations Centre \\
+\textbf{IDS/IPS} & Intrusion Detection / Prevention System \\
+\textbf{STIX}  & Structured Threat Information eXpression \\
+\textbf{API}   & Application Programming Interface \\
+\textbf{REST}  & Representational State Transfer \\
+\textbf{JSON}  & JavaScript Object Notation \\
+\textbf{ORM}   & Object--Relational Mapping \\
+\textbf{GeoIP} & Geographic IP (geolocation) \\
+\textbf{ASN}   & Autonomous System Number \\
+\textbf{UUID}  & Universally Unique Identifier \\
+\textbf{RCE}   & Remote Code Execution \\
+\textbf{SPA}   & Single Page Application \\
+\textbf{DFD}   & Data Flow Diagram \\
+\textbf{ER}    & Entity--Relationship \\
+\end{longtable}
+\end{spacing}
+\end{spacing}
+
+%==============================================================================
+\mainmatter
+\pagestyle{mplain}
+\begin{spacing}{1.5}
+
+%================================================================ CHAPTER 1
+\chapter{Introduction}
+
+Cybersecurity has become one of the defining engineering challenges of the
+modern, hyper-connected era. As organisations migrate critical workloads to
+internet-facing servers and cloud platforms, the volume and sophistication of
+automated attacks targeting these systems continues to grow at an alarming rate.
+This chapter introduces the problem domain of attacker observation through
+deception technology, surveys the relevant literature, and motivates the need for
+the Hive honeypot platform. It then formally states the problem being addressed,
+enumerates the project objectives, outlines the methodology adopted, notes the
+assumptions and constraints under which the system operates, and finally
+describes the organisation of the remainder of this report.
+
+\section{Introduction}
+
+Every host exposed to the public internet is, within minutes of becoming
+reachable, subjected to a relentless stream of automated probing. Botnets,
+mass-scanning engines and opportunistic exploitation frameworks continuously
+sweep the address space looking for weak credentials, unpatched services and
+misconfigured infrastructure~\cite{spitzner,provos}. Conventional perimeter
+defences such as firewalls, intrusion-detection systems and log-aggregation
+tools are effective at recording the \emph{existence} of this traffic, but they
+provide limited insight into the \emph{intent} and \emph{behaviour} of the
+adversary once a service appears to accept a connection. Defenders are therefore
+often left with high-volume, low-context alerts that are difficult to triage and
+that rarely reveal the tools, credentials or commands an attacker would actually
+use against a live system.
+
+A \emph{honeypot} inverts this asymmetry. It is a decoy resource that has no
+production purpose whatsoever; consequently, any interaction it receives is
+inherently suspicious or outright malicious~\cite{spitzner}. By presenting an
+attacker with a service that looks and behaves like a genuine target, a honeypot
+can record the full sequence of an intrusion attempt---the credentials tried, the
+commands issued, the files uploaded and the exploitation primitives invoked---in
+a controlled environment that poses no risk to real assets. The resulting data is
+extraordinarily high in signal and forms an ideal foundation for studying
+adversary tradecraft and for generating proactive threat intelligence.
+
+The work presented in this report is \textbf{Hive}, a multi-protocol honeypot
+network engineered to capture, enrich and operationalise attacker behaviour at
+scale. Rather than emulating a single service, Hive simultaneously exposes six
+distinct decoy services, each implemented as an independent protocol emulator
+that speaks its respective wire protocol convincingly enough to keep an attacker
+engaged while recording every byte of the interaction. The platform is built
+around an event-driven pipeline that transforms raw protocol interactions into
+structured, enriched and queryable intelligence. Each functional component of the
+platform is summarised below.
+
+\textbf{SSH Emulator.} A high-interaction Secure Shell honeypot that presents a
+spoofed OpenSSH banner, accepts any credential, and drops the attacker into a
+fully simulated Unix shell backed by an in-memory virtual filesystem. It
+implements more than twenty-five common commands and records the entire terminal
+session as an asciicast recording that can later be replayed in the browser.
+
+\textbf{HTTP Emulator.} A medium-interaction web honeypot that serves convincing
+fake WordPress and phpMyAdmin login pages, captures submitted credentials, traps
+requests to sensitive paths such as \texttt{/.env} and \texttt{/.git/config}, and
+fingerprints automated scanners by inspecting user-agent strings.
+
+\textbf{FTP, SMB, MySQL and Redis Emulators.} Four additional service emulators
+reproduce the handshakes and command sets of the File Transfer Protocol, the
+Server Message Block protocol, the MySQL binary wire protocol and the Redis
+serialization protocol respectively. They capture uploaded files, negotiated
+dialects, issued SQL statements and dangerous Redis directives, while flagging
+known abuse vectors such as \texttt{CONFIG SET} and \texttt{SLAVEOF}.
+
+\textbf{Event Enrichment Pipeline.} A bounded pool of worker goroutines consumes
+events from an in-process event bus and enriches each one with geolocation data,
+MITRE ATT\&CK technique detections and extracted IOCs before persisting it to a
+partitioned database and streaming it to the live dashboard.
+
+\textbf{MITRE ATT\&CK Detection Engine.} A detection subsystem that maps observed
+behaviour onto the industry-standard ATT\&CK knowledge base using both
+single-event pattern matching and multi-event sliding-window correlation,
+identifying techniques such as brute forcing, network service discovery and
+crypto-mining~\cite{mitre}.
+
+\textbf{Threat Intelligence and Export.} An intelligence subsystem that extracts
+indicators of compromise---malicious IP addresses, URLs, domains and tooling
+fingerprints---and exports them as standards-compliant STIX~2.1 bundles and as
+ready-to-use firewall blocklists in multiple formats~\cite{stix}.
+
+\textbf{Real-Time Analytical Dashboard.} A single-page web application that
+visualises the captured intelligence through live event feeds, a global attack
+map, attacker dossiers, an ATT\&CK coverage heatmap and one-click intelligence
+export.
+
+The platform is implemented predominantly in Go for the backend services and in
+React with TypeScript for the dashboard, backed by PostgreSQL for durable storage
+and Redis for real-time event streaming. By unifying multi-protocol deception,
+automated behaviour analysis and threat-intelligence generation within a single
+coherent system, Hive demonstrates how honeypot technology can be elevated from a
+passive logging tool into an active source of defensive intelligence.
+
+\section{Literature Review}
+
+Honeypot technology and the broader discipline of adversary observation have been
+the subject of sustained research interest for more than two decades. The
+foundational treatment of the field was provided by Spitzner~\cite{spitzner}, who
+formalised the taxonomy of low-, medium- and high-interaction honeypots and
+articulated the central value proposition that a honeypot's lack of production
+traffic makes all observed activity inherently noteworthy. Provos and
+Holz~\cite{provos} extended this work into a comprehensive treatment of virtual
+honeypots, demonstrating how a single host could emulate large numbers of decoy
+services at low cost.
+
+A significant body of practical work has centred on service-specific emulation.
+The Cowrie SSH/Telnet honeypot~\cite{cowrie} popularised the high-interaction
+approach of presenting attackers with a fake shell and recording their command
+sequences, and has been widely used to study credential brute-forcing botnets and
+malware-distribution campaigns. The Dionaea honeypot~\cite{dionaea} focused on
+capturing malware samples through emulation of vulnerable network services, while
+the T-Pot platform~\cite{tpot} demonstrated the value of aggregating many
+heterogeneous honeypots behind a unified visualisation layer. These systems
+collectively established that multi-protocol deception, combined with rich
+logging and centralised analysis, yields actionable intelligence about
+real-world attacker behaviour.
+
+The classification and contextualisation of captured behaviour has been
+transformed by the introduction of the MITRE ATT\&CK framework~\cite{mitre},
+which provides a structured, community-maintained knowledge base of adversarial
+tactics and techniques observed in the wild. Mapping raw telemetry onto ATT\&CK
+techniques allows disparate observations to be normalised into a common analytical
+vocabulary, facilitating comparison, sharing and defensive prioritisation. In
+parallel, the standardisation of threat-intelligence exchange through STIX and
+TAXII~\cite{stix} has enabled the automated dissemination of indicators of
+compromise between organisations and security tools.
+
+Research on indicator extraction and reputation scoring has shown that source IP
+addresses, domains, URLs and client fingerprints captured during intrusion
+attempts can be aggregated into high-confidence blocklists~\cite{abuseipdb}.
+Network-reconnaissance studies using internet-wide scanning tools such as
+ZMap~\cite{zmap} have quantified the speed and ubiquity of automated probing,
+reinforcing the rationale for deploying decoys that can absorb and characterise
+this traffic. Finally, work on security visualisation~\cite{viz} has demonstrated
+that interactive dashboards---geographic attack maps, technique heatmaps and
+session replays---substantially improve an analyst's ability to derive insight
+from large volumes of security telemetry.
+
+Despite this rich body of work, a gap remains for an integrated, modern and
+self-contained platform that combines convincing multi-protocol emulation,
+automated ATT\&CK technique detection, indicator extraction and standards-based
+intelligence export within a single deployable system, while remaining safe by
+construction and accessible through a real-time analytical interface. Table~1.1
+summarises the key literature reviewed and the contribution of each work to the
+design of the Hive platform.
+
+\begin{table}[h]
+\centering
+\caption{Summary of important literature related to honeypots and threat intelligence}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.14\textwidth}p{0.30\textwidth}p{0.22\textwidth}@{}}
+\toprule
+\textbf{Work} & \textbf{Author(s) / Year} & \textbf{Contribution} & \textbf{Relevance to Hive} \\
+\midrule
+Honeypots: Tracking Hackers & Spitzner, 2003 & Foundational honeypot taxonomy and methodology & Interaction-level classification \\
+Virtual Honeypots & Provos \& Holz, 2007 & Low-cost emulation of many decoy services & Multi-service architecture \\
+Cowrie SSH Honeypot & Oosterhof, 2015 & High-interaction fake shell with session logging & SSH emulator and replay \\
+Dionaea & Honeynet Project, 2011 & Malware capture via service emulation & File-upload capture design \\
+T-Pot & Deutsche Telekom, 2018 & Aggregated multi-honeypot visualisation & Unified dashboard concept \\
+MITRE ATT\&CK & MITRE Corp., 2024 & Knowledge base of adversary techniques & Detection engine mapping \\
+STIX 2.1 & OASIS, 2021 & Standardised threat-intelligence exchange & IOC export format \\
+ZMap & Durumeric et al., 2013 & Internet-wide scanning measurement & Justifies decoy deployment \\
+AbuseIPDB & AbuseIPDB, 2024 & Community IP reputation aggregation & Blocklist generation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The literature confirms that honeypots are a mature and effective means of
+observing attacker behaviour, but also that their value is maximised only when raw
+captures are systematically enriched, classified and operationalised. Hive is
+positioned precisely at this intersection, unifying capabilities that prior
+systems have typically addressed in isolation.
+
+\section{Motivation}
+
+The motivation for this project arises from the widening gap between the volume of
+automated attacks targeting internet-facing infrastructure and the contextual
+quality of the information available to defenders. Mass scanning has become so
+pervasive that any newly exposed service is probed within minutes, yet the alerts
+generated by conventional monitoring tools rarely explain what an attacker intends
+to do once a service responds.
+
+Security teams are frequently overwhelmed by the sheer quantity of low-context
+alerts produced by firewalls and intrusion-detection systems. Distinguishing
+genuine, hands-on-keyboard intrusion attempts from background noise is
+labour-intensive and error-prone. A honeypot dramatically improves this
+signal-to-noise ratio because it attracts only unsolicited and therefore
+inherently suspicious traffic, allowing every captured interaction to be treated
+as a meaningful security event.
+
+There is also a strong motivation to understand attacker \emph{tradecraft} rather
+than merely attacker \emph{presence}. Knowing which usernames and passwords are
+being attempted, which commands are run after a successful login, which scanning
+tools are in use and which exploitation primitives are invoked provides
+defenders with concrete, actionable knowledge that can be fed back into hardening
+decisions, detection rules and access policies.
+
+A further motivation is the need to convert raw observations into a common,
+shareable language. The MITRE ATT\&CK framework offers exactly such a vocabulary,
+and automatically mapping captured behaviour onto ATT\&CK techniques allows
+intelligence to be compared across time and shared across organisations.
+Complementarily, the ability to export extracted indicators in standard formats
+such as STIX and as firewall-ready blocklists turns passive observation into
+proactive defence.
+
+Finally, there is significant educational and research value in a self-contained
+platform that safely demonstrates the full intelligence lifecycle---from deception
+and capture through enrichment, classification and export---behind an accessible,
+real-time visual interface. Hive is motivated by the goal of building such a
+platform: one that is comprehensive in capability, safe by construction, and
+practical to deploy for security research, training and operational threat
+intelligence.
+
+\section{Problem Statement}
+
+Internet-facing services are continuously targeted by automated and manual
+attacks, yet conventional defensive tooling offers limited visibility into the
+behaviour, tooling and intent of the adversaries responsible. Existing monitoring
+systems report connection metadata and signature matches but seldom capture the
+rich, sequential detail of an intrusion attempt, and they rarely contextualise
+that detail against a structured framework of adversary techniques.
+
+Single-protocol honeypots address part of this gap but capture only a narrow slice
+of attacker behaviour, while many existing multi-honeypot deployments are complex
+to operate, lack integrated technique classification, or do not produce
+standards-based, immediately usable threat intelligence. Furthermore, honeypots
+carry inherent operational risk if they can be subverted into pivot points, so any
+practical solution must be safe by construction.
+
+There is therefore a need for an integrated honeypot platform that simultaneously
+emulates multiple realistic services, captures attacker interactions in full
+forensic detail, automatically classifies observed behaviour against the MITRE
+ATT\&CK framework, extracts and exports actionable indicators of compromise, and
+visualises the resulting intelligence in real time---all while remaining
+completely sandboxed and incapable of being weaponised against third parties.
+Addressing this need is the central problem tackled by the Hive platform.
+
+\section{Objectives}
+
+The objectives of the proposed project are:
+
+\begin{enumerate}[leftmargin=2.2em,itemsep=3pt]
+\item \textbf{To design} a multi-protocol honeypot network capable of
+simultaneously emulating six distinct network services.
+\item \textbf{To implement} convincing protocol emulators for SSH, HTTP, FTP, SMB,
+MySQL and Redis that engage attackers while capturing their interactions.
+\item \textbf{To capture} attacker behaviour---credentials, commands, uploaded
+files, queries and exploitation attempts---in complete forensic detail.
+\item \textbf{To develop} an event-driven enrichment pipeline that processes
+captured interactions asynchronously and at scale.
+\item \textbf{To enrich} each captured event with geolocation information derived
+from the attacker's source IP address.
+\item \textbf{To detect} adversary techniques by mapping observed behaviour onto
+the MITRE ATT\&CK framework using pattern matching and temporal correlation.
+\item \textbf{To track} and reconstruct complete attacker sessions, including
+full terminal-session replay for the SSH service.
+\item \textbf{To profile} attackers by aggregating their activity, geographic
+origin, tooling family and a computed threat score.
+\item \textbf{To extract} indicators of compromise from captured traffic and
+assign confidence scores to each indicator.
+\item \textbf{To export} the generated intelligence as STIX~2.1 bundles and as
+firewall-ready blocklists in multiple formats.
+\item \textbf{To visualise} all captured and derived intelligence through a
+real-time, interactive web dashboard.
+\item \textbf{To ensure} that the entire platform is safe by construction,
+performing no outbound connections and exposing no real system resources.
+\end{enumerate}
+
+Collectively, these objectives define a complete intelligence lifecycle that
+begins with deception and capture and ends with the export and visualisation of
+actionable threat intelligence.
+
+\section{Brief Methodology of the Work}
+
+The development of Hive followed a structured, pipeline-oriented methodology that
+mirrors the flow of data through the running system. The work began with the
+design of a unified event model capable of representing interactions across all
+six emulated protocols, ensuring that heterogeneous captures could be processed by
+a common downstream pipeline.
+
+Each protocol emulator was then implemented as an independent service that listens
+on its designated port, performs the appropriate protocol handshake, presents
+realistic responses, and publishes a structured event for every meaningful
+interaction. Captured events are emitted onto an in-process event bus, which
+performs non-blocking fan-out to subscribers so that a slow consumer can never
+stall an emulator.
+
+A bounded pool of enrichment workers consumes events from the bus and processes
+each one through a fixed sequence of stages: timestamping, geolocation
+enrichment, MITRE ATT\&CK technique detection, persistence to a partitioned
+PostgreSQL database, and publication to a Redis stream for real-time delivery.
+Session state and attacker profiles are updated as part of this flow, and
+indicators of compromise are extracted and deduplicated.
+
+The enriched data is exposed through a REST and WebSocket API that backs a React
+dashboard, providing live event feeds, geographic visualisation, session replay,
+attacker dossiers, ATT\&CK coverage analysis and intelligence export. The system
+was validated by exercising it with a battery of controlled attack scenarios and
+by inspecting the resulting captures, detections and exported intelligence. The
+overall methodology thus spans \textbf{capture, fan-out, enrichment, detection,
+persistence, real-time streaming, visualisation and export}.
+
+\section{Assumptions made / Constraints of the Project}
+
+The design and evaluation of the Hive platform were carried out under a number of
+assumptions and constraints that bound the scope of the work.
+
+It is assumed that the honeypot is deployed in an authorised environment and that
+the operator has the legal right to capture and analyse the traffic directed at
+it; honeypot deployment may otherwise conflict with acceptable-use policies and
+data-protection regulations.
+
+The effectiveness of the platform depends on its emulators being convincing enough
+to keep an attacker engaged. Highly sophisticated adversaries may fingerprint the
+decoys and disengage, so the data captured is necessarily biased towards
+automated and opportunistic activity, which nonetheless constitutes the vast
+majority of internet attack traffic.
+
+The quality of geolocation and tooling attribution depends on the accuracy of the
+underlying GeoIP database and fingerprint signatures; attackers operating through
+proxies, VPNs or anonymity networks may be misattributed, and the platform degrades
+gracefully to deterministic placeholder values when geolocation data is
+unavailable.
+
+The platform is constrained to be \emph{safe by construction}: it performs no
+outbound network connections, exposes no real filesystem or shell, and caps the
+size of captured uploads and request bodies. These deliberate constraints prevent
+the honeypot from being weaponised but also mean that certain late-stage attacker
+behaviours, such as actual payload execution, are simulated rather than observed.
+
+Storage and throughput are bounded by the capacity of the host on which the
+platform runs; the database employs time-range partitioning and the real-time
+stream is length-capped to keep resource consumption predictable under sustained
+scanning load.
+
+Finally, the current implementation is a functional prototype intended for
+research, education and demonstration. While it implements the complete
+intelligence lifecycle, production deployment at large scale would require
+additional hardening, distributed sensor coordination and long-term retention
+management, which are identified as future work.
+
+\section{Organization of the Report}
+
+The remainder of this report is organised as follows:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=3pt]
+\item \textbf{Chapter 2} presents the system theory and design fundamentals,
+including honeypot concepts, interaction levels, the MITRE ATT\&CK framework,
+threat-intelligence principles and the development technologies employed.
+\item \textbf{Chapter 3} describes the system design and implementation
+methodology in detail, covering requirements, system modelling, the overall
+architecture, the enrichment pipeline, the protocol emulators, the data model,
+the detection engine, intelligence export, testing and the challenges
+encountered.
+\item \textbf{Chapter 4} reports the results and discussion, presenting the running
+platform through dashboard screenshots, analysing the captured intelligence and
+evaluating the platform's performance.
+\item \textbf{Chapter 5} concludes the report, summarising the contributions,
+outlining the future scope of the work and reflecting on the learning outcomes
+achieved.
+\item \textbf{References} lists the literature and resources cited throughout the
+report, followed by an appendix of supporting technical detail.
+\end{itemize}
+
+%================================================================ CHAPTER 2
+\chapter{System Theory and Design Fundamentals}
+
+This chapter establishes the conceptual and technological foundations on which the
+Hive platform is built. It introduces the principles of honeypot-based deception,
+the classification of honeypots by interaction level, the fundamentals of threat
+intelligence and indicator extraction, and the MITRE ATT\&CK framework used for
+behaviour classification. It then surveys the protocol-emulation techniques
+employed, the centralised intelligence store, the web and database platform, and
+the full set of development technologies, before describing the overall system
+integration concept that ties these elements together.
+
+\section{Honeypot Fundamentals}
+
+A honeypot is a security resource whose value lies in being probed, attacked or
+compromised. Unlike production systems, a honeypot has no legitimate users and
+hosts no genuine services; it exists solely to attract and observe malicious
+activity. This defining characteristic gives honeypots an exceptionally favourable
+signal-to-noise ratio: because no authorised party has any reason to interact with
+the decoy, essentially all observed traffic represents reconnaissance, attack or
+misconfiguration.
+
+\subsection{Working Principle}
+
+Hive operates by exposing realistic decoy services on the network and waiting for
+unsolicited connections. When an attacker---typically an automated scanner or
+botnet---connects to one of the decoy ports, the corresponding emulator performs
+the expected protocol handshake and presents plausible responses, encouraging the
+attacker to proceed with their intended actions. Every step of the interaction is
+recorded as a structured event and forwarded to the enrichment pipeline for
+analysis. Because the decoy presents only the appearance of a vulnerable service
+and never executes attacker-supplied code or exposes real resources, the
+observation is achieved without any risk to genuine assets.
+
+\section{Honeypot Classification}
+
+Honeypots are conventionally classified by their level of interaction, which
+describes how much functionality the decoy exposes to an attacker and,
+correspondingly, how much behavioural data it can capture.
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Low-interaction honeypots} emulate only the initial stages of a
+protocol, such as a connection banner or a negotiation exchange. They are simple
+and safe but capture limited behaviour.
+\item \textbf{Medium-interaction honeypots} reproduce a substantial subset of a
+service's behaviour---authentication, command handling and plausible
+responses---capturing richer interactions without exposing a real backend.
+\item \textbf{High-interaction honeypots} present a near-complete service, such as
+a full interactive shell, capturing the deepest behavioural detail at the cost of
+greater implementation complexity.
+\end{itemize}
+
+Hive spans this spectrum: its SSH emulator is high-interaction, offering a
+complete simulated shell; its HTTP, FTP, MySQL and Redis emulators are
+medium-interaction, reproducing realistic authentication and command handling; and
+its SMB emulator is low-interaction, performing protocol negotiation to capture
+scanning behaviour. The captured activity falls into recognisable categories,
+including network reconnaissance, credential brute forcing, command execution,
+file upload, and service-specific exploitation attempts.
+
+\section{Threat Intelligence and Data Collection}
+
+Threat intelligence is the discipline of collecting, processing and analysing
+information about adversaries and their behaviour in order to inform defensive
+decisions. A honeypot is an exceptionally pure source of \emph{primary} threat
+intelligence because the data it gathers originates directly from real attackers
+interacting with the decoy, rather than from secondary reports or signatures.
+
+\subsection{Threat Intelligence Sources}
+
+Within Hive, every captured interaction contributes to the intelligence picture.
+The principal sources of intelligence collected by the platform include:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item Source IP addresses of connecting attackers, enriched with geolocation and
+autonomous-system information.
+\item Credentials---usernames, passwords and public keys---submitted during
+authentication attempts.
+\item Commands, queries and protocol directives issued during a session.
+\item Files uploaded to the decoy services.
+\item Client and tool fingerprints derived from protocol banners and user-agent
+strings.
+\item URLs and domains referenced within captured commands and requests.
+\end{itemize}
+
+These raw observations are systematically processed into indicators of compromise
+and behavioural detections, forming a continuously growing body of intelligence.
+
+\section{MITRE ATT\&CK Framework}
+
+The MITRE ATT\&CK framework is a globally adopted, curated knowledge base that
+catalogues the tactics and techniques used by adversaries throughout the lifecycle
+of an attack. Tactics represent the adversary's goals---such as reconnaissance,
+initial access, execution, credential access, discovery, lateral movement,
+command-and-control and impact---while techniques describe the specific methods
+used to achieve those goals.
+
+\subsection{Working Principle}
+
+Hive uses ATT\&CK as the common analytical vocabulary into which all captured
+behaviour is translated. As events flow through the enrichment pipeline, the
+detection engine examines them for indicators of known techniques and annotates
+each event with the corresponding technique identifiers. This mapping transforms
+heterogeneous, protocol-specific observations into a normalised representation
+that can be aggregated, compared and visualised, for instance as a coverage
+heatmap showing which techniques have been observed and how frequently.
+
+\section{Protocol Emulation Techniques}
+
+Convincing protocol emulation is central to keeping attackers engaged long enough
+to capture meaningful behaviour. Each Hive emulator reproduces the salient
+features of its target service, including:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item Accurate protocol handshakes and version banners that match real software
+releases.
+\item Realistic authentication exchanges that accept attacker credentials while
+recording them.
+\item Plausible responses to commands and queries, so that automated tools proceed
+through their intended attack sequences.
+\item Deliberate exposure of well-known vulnerable endpoints and abuse vectors to
+attract and characterise exploitation attempts.
+\end{itemize}
+
+The fidelity of these emulations directly determines the depth of the captured
+intelligence, while the absence of any real backend guarantees that the
+interaction remains safe.
+
+\section{Threat Intelligence Center}
+
+At the heart of the platform is a centralised intelligence store that aggregates
+all captured and derived information into a single, queryable repository.
+
+\subsection{Key Features}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item Centralised persistence of events, sessions, credentials, captured files,
+attacker profiles, indicators and technique detections.
+\item Automatic deduplication of indicators with confidence scoring and sighting
+counts.
+\item Aggregation of per-attacker activity into dossiers with computed threat
+scores.
+\item Standards-based export of intelligence for consumption by external security
+tools.
+\end{itemize}
+
+\subsection{Threat Indicators Stored}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item Malicious IPv4 and IPv6 source addresses.
+\item Domains and URLs observed in captured traffic.
+\item Malicious user-agents and tool fingerprints.
+\item File hashes of uploaded artefacts.
+\end{itemize}
+
+\section{Web Application and Database Platform}
+
+The captured intelligence is made accessible through a web application backed by a
+relational database. This separation between a durable analytical store and a
+real-time streaming channel allows Hive to serve both historical queries and live
+monitoring efficiently.
+
+\subsection{Database Management}
+
+A PostgreSQL database provides durable, indexed and queryable storage for all
+captured data. The highest-volume tables---events, sessions and credentials---are
+range-partitioned by time to keep queries and retention manageable, and array and
+JSON columns are indexed to support fast filtering on tags and protocol-specific
+fields.
+
+\subsection{Advantages of Centralized Storage}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item A single source of truth for all captured intelligence, simplifying analysis
+and correlation.
+\item Efficient historical queries across large volumes of events through indexing
+and partitioning.
+\item Consistent aggregation of attacker activity and indicators across all
+services.
+\item Clean separation of durable storage from the real-time event stream used to
+update the dashboard.
+\end{itemize}
+
+\section{Development Technologies}
+
+The platform is constructed from a modern, production-grade technology stack
+chosen for performance, concurrency and developer productivity.
+
+\subsection{Backend Technologies}
+
+The backend is written in \textbf{Go}, whose lightweight goroutines and strong
+concurrency primitives are well suited to handling many simultaneous connections
+and an asynchronous enrichment pipeline. Key libraries include the \texttt{chi}
+HTTP router for the REST API, \texttt{pgx} for PostgreSQL access, \texttt{go-redis}
+for Redis streaming, \texttt{golang.org/x/crypto/ssh} for the SSH emulator,
+\texttt{redcon} for the Redis emulator, \texttt{goose} for database migrations and
+\texttt{zerolog} for structured logging.
+
+\subsection{Frontend Technologies}
+
+The dashboard is a single-page application built with \textbf{React} and
+\textbf{TypeScript}, bundled by \textbf{Vite}. It uses TanStack Query for server
+state, Zustand for client state and the live WebSocket buffer, Recharts for
+charts, Leaflet for the geographic attack map and xterm.js for in-browser session
+replay.
+
+\subsection{Development Environment}
+
+The system is containerised with \textbf{Docker Compose}, orchestrating the Go
+backend, the React frontend served behind nginx, a PostgreSQL database and a Redis
+instance. Optional public exposure is provided through a Cloudflare Tunnel, and a
+task runner coordinates common build, migration and deployment commands.
+
+\section{System Integration Concept}
+
+The components described above are integrated into a coherent, event-driven whole.
+The protocol emulators act as producers of events; the event bus fans those events
+out to a pool of enrichment workers; the workers enrich, classify and persist each
+event and stream it onward; and the API and dashboard consume the persisted and
+streamed data to present real-time and historical intelligence. Figure~2.1 shows
+the overall integration of these subsystems into the complete Hive platform.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/arch_overall.png}
+\caption{Overall system architecture of the Hive honeypot platform}
+\end{figure}
+
+\section{Use of Acronyms and Glossaries}
+
+A number of domain-specific acronyms recur throughout this report. The principal
+abbreviations---IOC, TTP, ATT\&CK, STIX, GeoIP, RESP and others---are expanded in
+the Abbreviations list provided in the front matter and are introduced at first
+use within the text.
+
+\section{Chapter Summary}
+
+This chapter established the theoretical and technological foundations of the Hive
+platform. It introduced honeypot concepts and interaction levels, the principles
+of threat intelligence and indicator extraction, and the MITRE ATT\&CK framework
+used for behaviour classification. It surveyed the protocol-emulation techniques,
+the centralised intelligence store, the web and database platform, and the
+development technologies employed, and it described how these elements are
+integrated into a single event-driven system. The next chapter develops these
+foundations into a detailed system design and implementation methodology.
+
+%================================================================ CHAPTER 3
+\chapter{System Design and Implementation Methodology}
+
+This chapter presents the detailed design and implementation of the Hive platform.
+It begins by specifying the functional and operational requirements, then develops
+the system models that underpin the design. It describes the overall architecture,
+the step-by-step design methodology, the governing design equations, and the data
+model. It then details the software implementation of the enrichment pipeline, the
+protocol emulators, the detection engine and the intelligence-export subsystem,
+before discussing the data-flow design, top-level layering, implementation
+challenges and the testing and validation strategy.
+
+\section{Specifications for the Design}
+
+\subsection{Functional Requirements}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item The system shall emulate six network services---SSH, HTTP, FTP, SMB, MySQL
+and Redis---each on a configurable port.
+\item The system shall capture all attacker interactions as structured events.
+\item The system shall enrich each event with geolocation and MITRE ATT\&CK
+technique detections.
+\item The system shall persist all captured data durably and stream events in real
+time.
+\item The system shall reconstruct attacker sessions and profile attackers.
+\item The system shall extract indicators of compromise and export them in
+standard formats.
+\item The system shall present all intelligence through a real-time web dashboard.
+\end{itemize}
+
+\subsection{Operational Specifications}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item The platform shall perform no outbound network connections and expose no real
+system resources.
+\item The platform shall apply per-IP rate limiting to protect itself from abuse.
+\item The platform shall bound the size of captured uploads and request bodies.
+\item The platform shall degrade gracefully when optional data sources, such as the
+geolocation database, are unavailable.
+\item The platform shall be deployable as a set of containers with a single
+command.
+\end{itemize}
+
+\section{Pre-analysis and System Modeling}
+
+Before implementation, the behaviour of the system was modelled at three levels of
+abstraction corresponding to the principal stages of the intelligence lifecycle.
+
+\subsection{Data Acquisition Model}
+
+The data-acquisition model describes how attacker interactions are converted into
+structured events by the protocol emulators. Each emulator maps protocol-specific
+actions---an SSH login, an HTTP request, an FTP upload---onto a common event type,
+ensuring uniform downstream processing regardless of the originating service.
+
+\subsection{Threat Analysis Model}
+
+The threat-analysis model describes how raw events are enriched and classified. It
+captures the dependency of analytical quality on capture fidelity, expressed
+informally as
+\[
+\text{Intelligence Value} \;\propto\; \text{Capture Fidelity}\times\text{Enrichment Depth},
+\]
+indicating that richer captures and deeper enrichment jointly increase the value of
+the resulting intelligence.
+
+\subsection{Threat Intelligence Model}
+
+The threat-intelligence model describes how enriched events are aggregated into
+durable indicators, attacker profiles and technique detections, and how those
+aggregates are exported for external consumption.
+
+\section{System Architecture}
+
+The Hive platform follows an event-driven, layered architecture in which protocol
+emulators produce events, an in-process event bus fans them out, a bounded worker
+pool enriches them, and a dual-persistence layer stores and streams the results to
+the API and dashboard. The principal components are:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item the six protocol emulators (producers);
+\item the in-process event bus (fan-out);
+\item the bounded enrichment worker pool (processing);
+\item the dual persistence layer---PostgreSQL and Redis streams (storage);
+\item the REST and WebSocket API and the React dashboard (presentation).
+\end{itemize}
+
+The overall architecture has already been depicted in Figure~2.1. The
+event-driven nature of the design decouples capture from analysis, allowing each
+layer to evolve and scale independently.
+
+\section{Design Methodology}
+
+The processing of each captured interaction follows a fixed five-step methodology,
+applied uniformly by the enrichment pipeline.
+
+\subsection{Step 1: Data Acquisition}
+An attacker connects to a decoy service; the emulator performs the protocol
+handshake, captures the interaction and publishes a structured event onto the
+event bus.
+
+\subsection{Step 2: Enrichment}
+A worker stamps the event with its receipt time and resolves the source IP to a
+geographic location and autonomous system.
+
+\subsection{Step 3: Technique Detection}
+The detection engine examines the event, and the recent history of the source IP,
+to identify MITRE ATT\&CK techniques, tagging the event accordingly.
+
+\subsection{Step 4: Persistence and Aggregation}
+The enriched event is written to the partitioned database; credentials, attacker
+profiles and indicators are upserted; and the session's state and threat score are
+updated.
+
+\subsection{Step 5: Real-Time Streaming and Export}
+The event is published to a Redis stream for live delivery to the dashboard, and
+the accumulated indicators are made available for export as STIX bundles and
+blocklists.
+
+\section{Design Equations}
+
+Two simple quantitative relationships govern the analytical behaviour of the
+platform.
+
+The \textbf{threat score} assigned to an attacker is derived from the number of
+distinct ATT\&CK techniques observed from that attacker, weighted and capped to a
+bounded range:
+\[
+\text{ThreatScore} = \min\bigl(100,\; 15 \times N_{\text{techniques}}\bigr),
+\]
+where $N_{\text{techniques}}$ is the number of distinct techniques attributed to
+the attacker. This yields an intuitive escalation in which each additional
+technique raises the score until it saturates at 100.
+
+The \textbf{brute-force detection} condition is expressed as a temporal threshold:
+a source IP is flagged for the brute-force technique when
+\[
+N_{\text{auth}} \geq 5 \quad\text{within}\quad \Delta t \leq 5\ \text{minutes},
+\]
+where $N_{\text{auth}}$ is the number of authentication attempts observed within
+the sliding window $\Delta t$. An analogous condition over distinct services within
+a sixty-second window identifies network-service-discovery behaviour.
+
+\section{Experimental Techniques}
+
+The platform was developed and exercised using a combination of controlled
+attack-simulation techniques. Authentication attempts, command sequences,
+file-upload operations, scanning tools and service-specific exploitation primitives
+were directed at the decoys to validate capture fidelity, the correctness of
+technique detection, and the accuracy of indicator extraction. Repeated and
+high-rate interactions were used to confirm the correct operation of the
+sliding-window detectors and the per-IP rate limiter.
+
+\section{System Integration Strategy}
+
+Integration follows the natural data flow of the system. Each emulator is wired to
+the shared event bus, session tracker and rate limiter at construction. The
+enrichment workers are wired to the geolocation resolver, the detection engine, the
+database store and the Redis streamer through narrow interfaces, so that concrete
+implementations can be substituted or mocked. The API server is wired to the store
+and the event stream, and the dashboard consumes the API. The entire set of
+services is launched together under a coordinated lifecycle with graceful
+shutdown.
+
+\section{Data Model and Database Schema}
+
+The persistent state of the platform is organised around a small set of core
+entities. Figure~3.1 shows the entity--relationship model, and Figure~3.2 shows
+the corresponding relational mapping of these entities to database tables.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/er.png}
+\caption{Entity--relationship model of the Hive data store}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\figimg{figures/relmap.png}
+\caption{Relational mapping of entities to database tables}
+\end{figure}
+
+The principal entities are \emph{sensors} (honeypot deployments), \emph{sessions}
+(individual attacker engagements with a service), \emph{events} (the atomic
+interactions within a session), \emph{credentials} (authentication attempts),
+\emph{captured files} (uploaded artefacts), \emph{attackers} (per-IP aggregates),
+\emph{IOCs} (deduplicated indicators) and \emph{MITRE detections} (technique
+attributions). Sessions, events and credentials are range-partitioned by time, and
+attackers and indicators are keyed by IP and by indicator value respectively so
+that repeated observations update existing records rather than creating duplicates.
+
+\section{Software Implementation}
+
+\subsection{Initialization Phase}
+
+On start-up, the platform loads its configuration, constructs a structured logger,
+and instantiates the shared infrastructure---the event bus, session tracker, rate
+limiter, detection engine, database store, Redis streamer and geolocation
+resolver. It then registers the session-lifecycle callbacks, creates the bounded
+pool of enrichment workers, instantiates the enabled protocol emulators and the API
+server, and launches all of these under a single coordinated lifecycle.
+
+\subsection{Event Pipeline Workflow}
+
+The core of the implementation is the enrichment pipeline. Figure~3.3 illustrates
+the end-to-end flow from event ingestion through enrichment to persistence and
+streaming. Each worker repeatedly receives an event and processes it through the
+ordered stages of timestamping, geolocation, technique detection, persistence and
+streaming.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/arch_pipeline.png}
+\caption{Event ingestion and enrichment pipeline}
+\end{figure}
+
+\subsection{Data Processing Logic}
+
+For each event, the pipeline records the server receipt time, resolves the source
+IP to geographic and autonomous-system information, and runs the detection engine.
+It then persists the event and any detections, parses and stores credentials when
+the event represents an authentication attempt, upserts the attacker profile, and
+upserts indicators of compromise derived from the event.
+
+\subsection{Threat Detection Logic}
+
+The detection engine combines two complementary strategies, illustrated in
+Figure~3.4. Single-event pattern matching inspects an individual event---for
+example, attributing a successful login to the valid-accounts technique, or
+matching command strings against signatures for system discovery, file discovery,
+tool transfer and crypto-mining. Multi-event correlation maintains per-IP sliding
+windows to detect behaviour that is only visible across several events, such as
+brute forcing and network-service discovery.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/arch_mitre.png}
+\caption{MITRE ATT\&CK detection engine}
+\end{figure}
+
+\subsection{Performance Evaluation Logic}
+
+The platform's behaviour under load is governed by its bounded worker pool and its
+non-blocking event bus. The fixed number of enrichment workers caps the
+concurrent load placed on the database, while the non-blocking bus sheds rather
+than queues events when a consumer cannot keep up, ensuring that the emulators
+themselves remain responsive even under sustained scanning.
+
+\section{Protocol Emulator Implementation}
+
+Each of the six emulators implements a common service interface but reproduces the
+distinctive behaviour of its target protocol. The per-protocol attack flows are
+illustrated in Figures~3.5 through 3.10.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/flow_ssh.png}
+\caption{SSH honeypot attack flow}
+\end{figure}
+
+The \textbf{SSH emulator} presents a spoofed OpenSSH banner, accepts any password
+or public key, and drops the attacker into a simulated shell backed by an in-memory
+virtual filesystem. It implements more than twenty-five common Unix commands,
+records the full terminal session as an asciicast recording for later replay, and
+detects lateral-movement attempts through channel requests.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/flow_http.png}
+\caption{HTTP honeypot attack flow}
+\end{figure}
+
+The \textbf{HTTP emulator} serves fake WordPress and phpMyAdmin login pages,
+captures submitted credentials, traps requests to sensitive paths, and fingerprints
+automated scanners by their user-agent strings, emitting scan-detection events
+mapped to the reconnaissance tactic.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/flow_ftp.png}
+\caption{FTP honeypot attack flow}
+\end{figure}
+
+The \textbf{FTP emulator} implements a complete command state machine, opens a
+passive data channel, and captures uploaded files up to a bounded size, attributing
+uploads to the ingress-tool-transfer technique.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/flow_smb.png}
+\caption{SMB honeypot attack flow}
+\end{figure}
+
+The \textbf{SMB emulator} parses NetBIOS session frames, distinguishes SMB1 from
+SMB2 by magic bytes, and returns a crafted negotiation response, capturing the
+dialects proposed by scanning tools.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/flow_mysql.png}
+\caption{MySQL honeypot attack flow}
+\end{figure}
+
+The \textbf{MySQL emulator} implements the MySQL binary wire protocol, sends a
+realistic server handshake, accepts authentication, and returns plausible result
+sets for common queries while logging the full SQL text issued by the attacker.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/flow_redis.png}
+\caption{Redis honeypot attack flow}
+\end{figure}
+
+The \textbf{Redis emulator} implements the RESP protocol, maintains a small
+in-memory key store, and flags known remote-code-execution and abuse vectors such
+as \texttt{CONFIG SET}, \texttt{SLAVEOF} and \texttt{MODULE} as exploitation
+attempts.
+
+\section{IOC Extraction and Export}
+
+The intelligence subsystem derives indicators of compromise from captured events,
+deduplicates them, and exports them in standard formats. Figure~3.11 shows the
+indicator-extraction and export flow.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/arch_ioc.png}
+\caption{IOC extraction and export flow}
+\end{figure}
+
+Indicators are extracted from source IP addresses, URLs and domains appearing in
+captured commands and requests, and from recognised malicious tool fingerprints.
+Each indicator is assigned a confidence value weighted by the event type from which
+it was derived, and repeated observations increment a sighting count while
+preserving the earliest first-seen and latest last-seen timestamps. The
+deduplicated indicators are exported as STIX~2.1 bundles suitable for ingestion by
+platforms such as MISP and OpenCTI, and as firewall blocklists in plain, iptables,
+nginx and CSV formats.
+
+\section{Data Flow Design}
+
+The flow of data through the platform is captured at successive levels of detail by
+the data-flow diagrams in Figures~3.12 through 3.14. The context-level diagram
+(Figure~3.12) shows the platform as a single process mediating between attackers
+and analysts. The level-1 diagram (Figure~3.13) decomposes the platform into its
+capture, enrichment, storage and presentation processes, and the level-2 diagram
+(Figure~3.14) expands the enrichment process into its constituent stages.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/dfd0.png}
+\caption{Context-level data flow diagram (Level 0)}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\figimg{figures/dfd1.png}
+\caption{Level-1 data flow diagram}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\figimg{figures/dfd2.png}
+\caption{Level-2 data flow diagram of the enrichment process}
+\end{figure}
+
+\section{Top-Level Design}
+
+At the highest level of abstraction, the platform is organised into five
+cooperating layers:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item the \textbf{capture layer}, comprising the protocol emulators;
+\item the \textbf{transport layer}, comprising the event bus;
+\item the \textbf{processing layer}, comprising the enrichment worker pool and the
+detection engine;
+\item the \textbf{storage layer}, comprising the PostgreSQL database and the Redis
+stream;
+\item the \textbf{presentation layer}, comprising the API and the dashboard.
+\end{itemize}
+
+Each layer communicates with its neighbours through well-defined interfaces,
+yielding a design that is modular, testable and independently scalable.
+
+\section{Implementation Challenges}
+
+Several challenges were encountered and addressed during implementation:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Protocol fidelity}---reproducing each protocol convincingly enough to
+keep automated tools engaged required careful attention to banners, handshakes and
+error responses.
+\item \textbf{Safety}---ensuring that the decoys could never execute attacker code,
+make outbound connections or exhaust host resources required explicit caps,
+sandboxing and the simulation of dangerous operations.
+\item \textbf{Throughput}---processing high volumes of scanning traffic without
+stalling the emulators motivated the non-blocking event bus and the bounded worker
+pool.
+\item \textbf{Scalable storage}---accommodating very high event volumes motivated
+time-range partitioning and selective indexing of the database.
+\item \textbf{Real-time delivery}---streaming events to the dashboard with low
+latency motivated the use of a length-capped Redis stream alongside the durable
+database.
+\end{itemize}
+
+\section{Testing and Validation}
+
+The platform was validated through a combination of unit tests on critical
+subsystems---the detection engine, the event bus, the indicator extractor and the
+fingerprint classifier---and end-to-end exercising of the running system with
+controlled attack scenarios. Each emulator was tested against representative
+client tools to confirm that interactions were captured correctly; the detection
+engine was tested to confirm that both single-event and sliding-window techniques
+were identified; and the export subsystem was tested to confirm that the generated
+STIX bundles and blocklists were well formed. The resulting captures, detections
+and exports were inspected through the dashboard and the API to confirm
+correctness.
+
+\section{Chapter Summary}
+
+This chapter presented the complete design and implementation of the Hive
+platform, from requirements and system models through the architecture, design
+methodology and governing equations to the detailed implementation of the
+enrichment pipeline, the six protocol emulators, the detection engine and the
+intelligence-export subsystem. It described the data model, the layered top-level
+design, the implementation challenges encountered and the testing and validation
+strategy adopted. The next chapter presents the results obtained from the running
+platform and discusses their significance.
+
+%================================================================ CHAPTER 4
+\chapter{Results and Discussions}
+
+This chapter presents the results obtained from the deployed Hive platform and
+discusses their significance. The running system is examined through a series of
+dashboard screenshots that demonstrate real-time monitoring, event capture, session
+tracking, attacker profiling, MITRE ATT\&CK detection and threat-intelligence
+export. The chapter then evaluates the platform's performance and interprets the
+results in the context of the project objectives.
+
+\section{Experimental Setup}
+
+The platform was deployed using its containerised configuration, with the Go
+backend, the React dashboard, the PostgreSQL database and the Redis instance
+running as coordinated services. The six protocol emulators were exposed and
+exercised with a range of controlled attack scenarios, including credential
+brute-forcing, command execution within the SSH shell, automated web scanning,
+file uploads and service-specific exploitation attempts. The resulting captures
+were observed in real time through the dashboard and subsequently analysed.
+
+\section{Real-Time Monitoring Dashboard}
+
+Figure~4.1 shows the main dashboard, which provides an at-a-glance overview of the
+platform's activity. Summary cards report the total number of captured events,
+the number of active sessions, the live event rate and the number of distinct
+threat actors observed. A geographic attack map plots the origin of captured
+traffic, a live event feed streams interactions as they occur, and supporting
+charts break down activity by service, by country of origin and by the most
+frequently attempted credentials. The dashboard updates continuously as new
+events arrive over the WebSocket stream, providing immediate situational
+awareness.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/sc_dashboard.png}
+\caption{Hive dashboard providing a real-time overview of honeypot activity}
+\end{figure}
+
+\section{Event Capture Results}
+
+Figure~4.2 shows the events view, which presents the captured interactions in a
+paginated, filterable table. Each row records the timestamp, originating service,
+event type, source IP address, geographic origin and the technique tags assigned by
+the detection engine. The view confirms that interactions across all six emulated
+services are captured uniformly and enriched consistently, and that the table can
+be filtered by source IP to isolate the activity of a single attacker.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/sc_events.png}
+\caption{Captured events enriched with geolocation and ATT\&CK technique tags}
+\end{figure}
+
+\section{Session Tracking and Replay}
+
+Figure~4.3 shows the sessions view, which reconstructs complete attacker
+engagements from their constituent events. For each session the platform records
+the service, the source, the client version, whether authentication succeeded, the
+number of commands issued, the techniques observed and the computed threat score.
+For SSH sessions, the full terminal interaction is recorded and can be replayed in
+the browser with play, pause and variable-speed controls, allowing an analyst to
+observe the attacker's actions exactly as they occurred.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/sc_sessions.png}
+\caption{Reconstructed attacker sessions with command counts and threat scores}
+\end{figure}
+
+\section{Attacker Profiling}
+
+Figure~4.4 shows the attackers view, which aggregates all activity originating from
+a given IP address into a single dossier. Each profile records the attacker's first
+and last appearance, the total number of events and sessions attributed to them,
+their geographic origin and autonomous system, the tooling family inferred from
+their fingerprints, and an overall threat score derived from the techniques they
+have exhibited. This aggregation transforms a stream of individual events into a
+concise, actionable picture of each adversary.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/sc_attackers.png}
+\caption{Attacker profiles aggregating activity, origin, tooling and threat score}
+\end{figure}
+
+\section{MITRE ATT\&CK Detection Results}
+
+Figure~4.5 shows the ATT\&CK view, which presents the detected techniques as a
+coverage heatmap arranged by tactic. The intensity of each cell reflects the number
+of times the corresponding technique has been observed, allowing an analyst to see
+at a glance which adversary behaviours are most prevalent. The view confirms that
+the detection engine successfully attributes captured behaviour across multiple
+tactics, including reconnaissance, initial access, execution, credential access,
+discovery, lateral movement and impact.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/sc_mitre.png}
+\caption{MITRE ATT\&CK coverage heatmap of detected techniques}
+\end{figure}
+
+\section{Threat Intelligence and IOC Export}
+
+Figure~4.6 shows the intelligence view, which lists the indicators of compromise
+extracted from the captured traffic together with their type, confidence and
+sighting count. From this view the accumulated intelligence can be exported with a
+single click as a STIX~2.1 bundle for ingestion by external threat-intelligence
+platforms, or as a firewall blocklist in plain, iptables, nginx or CSV format for
+immediate defensive use. This closes the intelligence lifecycle, turning passive
+observation into proactive protection.
+
+\begin{figure}[h]
+\centering
+\figimg{figures/sc_intel.png}
+\caption{Extracted indicators of compromise with STIX and blocklist export}
+\end{figure}
+
+\section{Performance Comparison}
+
+The qualitative performance of the platform across its principal functions is
+summarised in Table~4.1. Because the platform's value lies in capture fidelity and
+analytical completeness rather than raw throughput benchmarks, performance is
+characterised qualitatively against the project objectives.
+
+\begin{table}[h]
+\centering
+\caption{Qualitative performance assessment of the Hive platform}
+\begin{tabular}{@{}p{0.40\textwidth}p{0.20\textwidth}p{0.32\textwidth}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Observed} & \textbf{Remarks} \\
+\midrule
+Capture fidelity & High & Interactions captured across all six services \\
+Enrichment reliability & High & Consistent geolocation and tagging \\
+Detection coverage & High & Techniques attributed across eight tactics \\
+Real-time responsiveness & High & Low-latency live dashboard updates \\
+Database performance & High & Fast queries via partitioning and indexing \\
+Export correctness & High & Well-formed STIX bundles and blocklists \\
+System stability & High & Stable operation under sustained probing \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analysis and Interpretation of Results}
+
+The results demonstrate that the Hive platform meets the objectives set out in
+Chapter~1. Interactions across all six emulated services are captured in forensic
+detail and enriched uniformly, confirming the success of the unified event model
+and the enrichment pipeline. The detection engine attributes captured behaviour
+across the full breadth of the ATT\&CK tactics, validating both the single-event
+and sliding-window detection strategies. Attacker activity is successfully
+aggregated into concise dossiers with meaningful threat scores, and the extracted
+indicators are exported correctly in standards-based formats.
+
+Interpreted against the motivation for the work, these results confirm that a
+multi-protocol honeypot, combined with automated technique detection and
+intelligence export, substantially improves visibility into attacker behaviour
+relative to conventional, low-context monitoring. The real-time dashboard makes
+this visibility immediately accessible, and the export capability ensures that the
+derived intelligence can be operationalised in external defensive controls.
+
+\section{Discussion}
+
+The platform constitutes a complete, working demonstration of the threat-
+intelligence lifecycle, from deception and capture through enrichment, detection
+and aggregation to export and visualisation. Its safe-by-construction design means
+that this capability is delivered without introducing operational risk. The
+principal limitation observed is that highly sophisticated adversaries may
+fingerprint and avoid the decoys, biasing the captured data towards automated and
+opportunistic activity; however, this category represents the overwhelming majority
+of internet attack traffic and is precisely the activity that defenders most need to
+understand. Opportunities to extend the platform's fidelity and scale are discussed
+in the next chapter.
+
+\section{Chapter Summary}
+
+This chapter presented the results obtained from the running Hive platform,
+demonstrating real-time monitoring, event capture, session reconstruction and
+replay, attacker profiling, MITRE ATT\&CK detection and threat-intelligence export
+through a series of dashboard screenshots. It evaluated the platform's performance
+qualitatively and interpreted the results against the project objectives,
+confirming that the platform delivers a complete and effective intelligence
+lifecycle. The next chapter concludes the report and outlines the future scope of
+the work.
+
+%================================================================ CHAPTER 5
+\chapter{Conclusion and Future Scope}
+
+\section{Conclusion}
+
+This report presented the design and implementation of Hive, a multi-protocol
+honeypot network that captures, enriches and operationalises attacker behaviour to
+generate actionable threat intelligence. Motivated by the widening gap between the
+volume of automated attacks targeting internet-facing infrastructure and the
+contextual quality of the information available to defenders, the project set out to
+build a platform that observes adversary tradecraft directly, classifies it against
+a structured framework, and exports the resulting intelligence for proactive
+defence.
+
+The platform achieves these goals through six convincing protocol emulators---SSH,
+HTTP, FTP, SMB, MySQL and Redis---that engage attackers while capturing their
+interactions in full forensic detail. An event-driven enrichment pipeline
+processes each captured interaction through geolocation, MITRE ATT\&CK technique
+detection, persistence and real-time streaming. A detection engine combining
+single-event pattern matching and multi-event temporal correlation attributes
+captured behaviour to ATT\&CK techniques across eight tactics, while an
+intelligence subsystem extracts and deduplicates indicators of compromise and
+exports them as STIX~2.1 bundles and firewall blocklists.
+
+The captured and derived intelligence is made accessible through a real-time web
+dashboard offering live event feeds, a geographic attack map, reconstructed and
+replayable sessions, attacker dossiers, an ATT\&CK coverage heatmap and one-click
+intelligence export. The system was validated through controlled attack scenarios,
+and the results confirmed that interactions across all services are captured and
+enriched consistently, that techniques are attributed correctly, that attackers are
+profiled meaningfully, and that intelligence is exported in well-formed,
+standards-based formats.
+
+Crucially, the platform is safe by construction: it performs no outbound
+connections, exposes no real shell or filesystem, bounds the size of captured
+artefacts and rate-limits abusive sources, ensuring that it cannot be weaponised
+against third parties. Hive thus demonstrates that honeypot technology can be
+elevated from a passive logging tool into an active, integrated source of
+defensive intelligence, providing a practical, scalable and low-cost approach to
+studying adversary behaviour and enriching defensive controls.
+
+\section{Future Scope}
+
+While the platform implements the complete intelligence lifecycle, several avenues
+exist for extending its capability and reach.
+
+Distributed sensor coordination would allow many geographically dispersed honeypot
+instances to report into a single intelligence backend, broadening coverage and
+revealing campaign-level patterns across the internet.
+
+Deeper protocol emulation and additional services---such as Telnet, SIP, SNMP and
+industrial-control protocols---would widen the range of attacker behaviour that can
+be captured and would attract a more diverse population of adversaries.
+
+The integration of machine-learning models would enable the platform to cluster
+attacker behaviour, detect novel techniques that do not match existing signatures,
+and predict likely next actions within a session.
+
+Enrichment could be extended by correlating captured indicators against external
+reputation and threat-intelligence feeds, increasing confidence and adding context
+to each indicator.
+
+A sandboxed dynamic-analysis capability for uploaded files would allow captured
+malware to be detonated safely and characterised, adding behavioural intelligence
+to the static artefacts currently retained.
+
+Finally, long-term retention management, automated reporting and tighter
+integration with security-operations tooling such as SIEM and SOAR platforms would
+ease the platform's adoption in production defensive workflows.
+
+\section{Learning Outcomes of the Project}
+
+Through the course of this project, the team achieved the following learning
+outcomes:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item \textbf{Developed} a deep understanding of honeypot technology and the
+classification of decoys by interaction level.
+\item \textbf{Gained} practical experience in implementing multiple network
+protocols and emulating their behaviour convincingly.
+\item \textbf{Learned} to design event-driven, concurrent systems using Go's
+goroutines, channels and bounded worker pools.
+\item \textbf{Acquired} skills in modelling and implementing a partitioned,
+indexed relational schema for high-volume telemetry.
+\item \textbf{Understood} the MITRE ATT\&CK framework and how to map raw telemetry
+onto a structured taxonomy of adversary techniques.
+\item \textbf{Improved} proficiency in building real-time, data-rich web interfaces
+with React, WebSockets and interactive visualisations.
+\item \textbf{Gained} exposure to threat-intelligence standards such as STIX and to
+the operational use of indicators of compromise in defensive controls.
+\end{itemize}
+
+\end{spacing}
+
+%================================================================ APPENDIX
+\appendix
+\begin{spacing}{1.4}
+\chapter{Supporting Technical Detail}
+
+\section{Default Service Ports}
+
+\begin{table}[h]
+\centering
+\caption{Default emulated services and listening ports}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Service} & \textbf{Interaction Level} & \textbf{Default Port} \\
+\midrule
+SSH   & High   & 2222 \\
+HTTP  & Medium & 8080 \\
+FTP   & Medium & 2121 \\
+SMB   & Low    & 4450 \\
+MySQL & Medium & 3307 \\
+Redis & Medium & 6380 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Selected REST API Endpoints}
+
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+\item \texttt{GET /api/health} --- service status and version.
+\item \texttt{GET /api/stats/overview} --- aggregate activity statistics.
+\item \texttt{GET /api/events} --- paginated, filterable event list.
+\item \texttt{GET /api/sessions/\{id\}/replay} --- terminal-session recording.
+\item \texttt{GET /api/attackers} --- attacker dossiers.
+\item \texttt{GET /api/mitre/heatmap} --- technique detection counts.
+\item \texttt{GET /api/iocs/export/stix} --- STIX 2.1 intelligence bundle.
+\item \texttt{GET /api/iocs/export/blocklist} --- firewall blocklist export.
+\item \texttt{WS /ws/events} --- real-time event stream.
+\end{itemize}
+\end{spacing}
+
+%================================================================ REFERENCES
+\backmatter
+\begin{spacing}{1.3}
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{99}
+
+\bibitem{spitzner} L. Spitzner, \textit{Honeypots: Tracking Hackers},
+Addison-Wesley, 2003.
+
+\bibitem{provos} N. Provos and T. Holz, \textit{Virtual Honeypots: From Botnet
+Tracking to Intrusion Detection}, Addison-Wesley, 2007.
+
+\bibitem{cowrie} M. Oosterhof, ``Cowrie SSH/Telnet Honeypot,'' Available online:
+\url{https://github.com/cowrie/cowrie}, 2015.
+
+\bibitem{dionaea} The Honeynet Project, ``Dionaea --- A Malware Capture Honeypot,''
+Available online: \url{https://github.com/DinoTools/dionaea}, 2011.
+
+\bibitem{tpot} Deutsche Telekom Security, ``T-Pot: The All-in-One Honeypot
+Platform,'' Available online: \url{https://github.com/telekom-security/tpotce},
+2018.
+
+\bibitem{mitre} MITRE Corporation, ``MITRE ATT\&CK Framework,'' Available online:
+\url{https://attack.mitre.org}, 2024.
+
+\bibitem{stix} OASIS, ``STIX Version 2.1 --- Structured Threat Information
+Expression,'' OASIS Standard, 2021.
+
+\bibitem{zmap} Z. Durumeric, E. Wustrow and J. A. Halderman, ``ZMap: Fast
+Internet-Wide Scanning and Its Security Applications,'' \textit{Proceedings of the
+22nd USENIX Security Symposium}, pp. 605--620, 2013.
+
+\bibitem{abuseipdb} AbuseIPDB, ``IP Address Abuse Reports and Reputation
+Database,'' Available online: \url{https://www.abuseipdb.com}, 2024.
+
+\bibitem{viz} R. Marty, \textit{Applied Security Visualization}, Addison-Wesley,
+2008.
+
+\bibitem{nist} National Institute of Standards and Technology, ``Cybersecurity
+Framework 2.0,'' NIST, 2024.
+
+\bibitem{stoll} C. Stoll, \textit{The Cuckoo's Egg: Tracking a Spy Through the Maze
+of Computer Espionage}, Doubleday, 1989.
+
+\bibitem{nawrocki} M. Nawrocki, M. W{\"a}hlisch, T. C. Schmidt, C. Keil and J.
+Sch{\"o}nfelder, ``A Survey on Honeypot Software and Data Analysis,'' \textit{arXiv
+preprint arXiv:1608.06249}, 2016.
+
+\bibitem{kelly} C. Kelly et al., ``A Comparative Analysis of Honeypots on Different
+Cloud Platforms,'' \textit{Sensors}, vol. 21, no. 7, 2021.
+
+\bibitem{redcon} J. Allen, ``Redcon: Redis-Compatible Server Framework for Go,''
+Available online: \url{https://github.com/tidwall/redcon}, 2020.
+
+\bibitem{maxmind} MaxMind, ``GeoLite2 Free Geolocation Data,'' Available online:
+\url{https://dev.maxmind.com/geoip/geolite2-free-geolocation-data}, 2024.
+
+\bibitem{postgres} The PostgreSQL Global Development Group, ``PostgreSQL 17
+Documentation,'' Available online: \url{https://www.postgresql.org/docs/}, 2024.
+
+\bibitem{redis} Redis Ltd., ``Redis Streams Documentation,'' Available online:
+\url{https://redis.io/docs/data-types/streams/}, 2024.
+
+\bibitem{golang} The Go Authors, ``The Go Programming Language Specification,''
+Available online: \url{https://go.dev/ref/spec}, 2024.
+
+\bibitem{react} Meta Open Source, ``React --- A JavaScript Library for Building User
+Interfaces,'' Available online: \url{https://react.dev}, 2024.
+
+\bibitem{rfc4253} T. Ylonen and C. Lonvick, ``The Secure Shell (SSH) Transport
+Layer Protocol,'' RFC 4253, IETF, 2006.
+
+\bibitem{rfc959} J. Postel and J. Reynolds, ``File Transfer Protocol (FTP),'' RFC
+959, IETF, 1985.
+
+\bibitem{mssmb} Microsoft Corporation, ``[MS-SMB2]: Server Message Block (SMB)
+Protocol Versions 2 and 3,'' Microsoft Technical Documentation, 2024.
+
+\bibitem{mysqlproto} Oracle Corporation, ``MySQL Client/Server Protocol,''
+Available online: \url{https://dev.mysql.com/doc/dev/mysql-server/latest/}, 2024.
+
+\bibitem{owasp} OWASP Foundation, ``OWASP Top Ten Web Application Security Risks,''
+Available online: \url{https://owasp.org/www-project-top-ten/}, 2021.
+
+\bibitem{shodan} Shodan, ``The Search Engine for Internet-Connected Devices,''
+Available online: \url{https://www.shodan.io}, 2024.
+
+\bibitem{misp} MISP Project, ``MISP --- Open Source Threat Intelligence Platform,''
+Available online: \url{https://www.misp-project.org}, 2024.
+
+\bibitem{opencti} Filigran, ``OpenCTI --- Open Cyber Threat Intelligence
+Platform,'' Available online: \url{https://www.opencti.io}, 2024.
+
+\bibitem{taxii} OASIS, ``TAXII Version 2.1 --- Trusted Automated Exchange of
+Intelligence Information,'' OASIS Standard, 2021.
+
+\bibitem{verizon} Verizon, ``Data Breach Investigations Report (DBIR),'' Verizon
+Business, 2024.
+
+\end{thebibliography}
+\end{spacing}
+
+\end{document}

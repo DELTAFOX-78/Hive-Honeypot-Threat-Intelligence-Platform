@@ -1,0 +1,108 @@
+erDiagram
+    SENSORS {
+        TEXT id PK
+        TEXT hostname
+        TEXT region
+        TEXT public_ip
+        TEXT[] services
+        TIMESTAMPTZ started_at
+        TEXT status
+    }
+
+    EVENTS {
+        UUID id PK
+        TEXT session_id FK
+        TEXT sensor_id FK
+        TIMESTAMPTZ timestamp
+        TIMESTAMPTZ received_at
+        TEXT service_type
+        TEXT event_type
+        TEXT source_ip
+        INT source_port
+        INT dest_port
+        TEXT protocol
+        INT schema_version
+        JSON geo
+        TEXT[] tags
+        JSON service_data
+    }
+
+    SESSIONS {
+        TEXT id PK
+        TEXT sensor_id FK
+        TIMESTAMPTZ started_at
+        TIMESTAMPTZ ended_at
+        TEXT service_type
+        TEXT source_ip
+        INT source_port
+        INT dest_port
+        TEXT client_version
+        BOOL login_success
+        TEXT username
+        INT command_count
+        TEXT[] mitre_techniques
+        INT threat_score
+        TEXT[] tags
+    }
+
+    ATTACKERS {
+        BIGSERIAL id PK
+        TEXT ip
+        TIMESTAMPTZ first_seen
+        TIMESTAMPTZ last_seen
+        BIGINT total_events
+        INT total_sessions
+        TEXT country_code
+        TEXT country
+        TEXT city
+        DOUBLE latitude
+        DOUBLE longitude
+        INT asn
+        TEXT org
+        INT threat_score
+        TEXT tool_family
+        TEXT[] tags
+    }
+
+    CREDENTIALS {
+        BIGSERIAL id PK
+        TEXT session_id FK
+        TIMESTAMPTZ timestamp
+        TEXT service_type
+        TEXT source_ip
+        TEXT username
+        TEXT password
+        TEXT public_key
+        TEXT auth_method
+        BOOL success
+    }
+
+    MITRE_DETECTIONS {
+        BIGSERIAL id PK
+        TEXT session_id FK
+        TEXT technique_id
+        TEXT tactic
+        INT confidence
+        TEXT source_ip
+        TEXT service_type
+        TEXT evidence
+        TIMESTAMPTZ detected_at
+    }
+
+    IOCS {
+        BIGSERIAL id PK
+        TEXT type
+        TEXT value
+        TIMESTAMPTZ first_seen
+        TIMESTAMPTZ last_seen
+        INT sight_count
+        INT confidence
+        TEXT source
+        TEXT[] tags
+    }
+
+    SENSORS ||--o{ EVENTS : "captures"
+    SENSORS ||--o{ SESSIONS : "tracks"
+    SESSIONS ||--o{ EVENTS : "contains"
+    SESSIONS ||--o{ CREDENTIALS : "captures"
+    SESSIONS ||--o{ MITRE_DETECTIONS : "triggers"

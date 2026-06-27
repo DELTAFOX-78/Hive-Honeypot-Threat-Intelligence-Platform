@@ -1,0 +1,70 @@
+flowchart TB
+    classDef attacker fill:#7b1111,stroke:#e94560,color:#fff,font-size:12px
+    classDef emulator fill:#1a3a5c,stroke:#4fc3f7,color:#fff,font-size:11px
+    classDef core fill:#0d2137,stroke:#26c6da,color:#fff,font-size:11px
+    classDef storage fill:#0f3460,stroke:#7c4dff,color:#fff,font-size:11px
+    classDef frontend fill:#1a4a2e,stroke:#66bb6a,color:#fff,font-size:11px
+
+    subgraph ATTACKERS["External Attackers"]
+        direction LR
+        A1["SSH Client\n:2222"]:::attacker
+        A2["HTTP Scanner\n:8080"]:::attacker
+        A3["FTP Client\n:2121"]:::attacker
+        A4["SMB Client\n:4450"]:::attacker
+        A5["MySQL Client\n:3307"]:::attacker
+        A6["Redis Client\n:6380"]:::attacker
+    end
+
+    subgraph HIVE_BACKEND["Hive Backend (Go 1.25)"]
+        subgraph EMULATORS["Protocol Emulators (internal/)"]
+            E1["sshd\n25+ cmds\nasciicast rec"]:::emulator
+            E2["httpd\nWordPress\nphpMyAdmin"]:::emulator
+            E3["ftpd\nPASV data\nfile capture"]:::emulator
+            E4["smbd\nNetBIOS\nNegotiate"]:::emulator
+            E5["mysqld\nBinary wire\nprotocol"]:::emulator
+            E6["redisd\nRESP\nhandler"]:::emulator
+        end
+
+        BUS["Event Bus\npub/sub fan-out\nsync.RWMutex"]:::core
+
+        subgraph PIPELINE["Enrichment Pipeline (4 workers)"]
+            direction LR
+            GEO["GeoIP\nMaxMind\nGeoLite2"]:::core
+            MITRE["MITRE\nDetector\n27 techniques"]:::core
+            IOCX["IOC\nExtractor\n9 IOC types"]:::core
+            FP["Tool\nFingerprint\nClassifier"]:::core
+        end
+
+        API["REST API\nChi v5 :8000\n/api/* + /ws/events"]:::core
+    end
+
+    subgraph STORAGE["Data Layer"]
+        PG["PostgreSQL 17\nevents, sessions\nattackers, IOCs\nmitre_detections"]:::storage
+        RD["Redis 7.4\nXADD stream\nhoneypot:events"]:::storage
+    end
+
+    subgraph FRONTEND["React 19 Dashboard"]
+        direction LR
+        F1["Dashboard\nAttack Map\nStats"]:::frontend
+        F2["Events\nFeed"]:::frontend
+        F3["Sessions\n+ Replay"]:::frontend
+        F4["Attackers\nDB"]:::frontend
+        F5["MITRE\nHeatmap"]:::frontend
+        F6["Intel\nExport"]:::frontend
+    end
+
+    A1 --> E1
+    A2 --> E2
+    A3 --> E3
+    A4 --> E4
+    A5 --> E5
+    A6 --> E6
+
+    E1 & E2 & E3 & E4 & E5 & E6 --> BUS
+    BUS --> GEO --> MITRE --> IOCX --> FP
+    FP --> PG
+    FP --> RD
+    PG --> API
+    RD --> API
+    API -->|"WebSocket\nJSON frames"| FRONTEND
+    API -->|"REST JSON"| FRONTEND
